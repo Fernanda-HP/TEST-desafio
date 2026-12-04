@@ -1,0 +1,17 @@
+{
+  "name": "qa-04-migracion",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "detectar": "node detector.js",
+    "test": "playwright test --workers=1 --reporter=list,html,./reporte.cjs",
+    "pdf": "node pdf.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.0"
+  },
+  "dependencies": {
+    "csv-parse": "^5.6.0",
+    "pdfkit": "^0.16.0"
+  }
+}

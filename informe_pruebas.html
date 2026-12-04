@@ -1,0 +1,2200 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>QA-04 | Informe de pruebas</title><style>body{font:15px system-ui;margin:28px;color:#30343b}h1{color:#b65028}section{display:flex;gap:20px;flex-wrap:wrap}section div{padding:15px;background:#f2f3f5;border-radius:8px}strong{font-size:26px;display:block}table{border-collapse:collapse;width:100%;table-layout:fixed}td,th{border:1px solid #ddd;padding:9px;vertical-align:top;overflow-wrap:anywhere}th{background:#eee;text-align:left}th:first-child{width:3%}th:nth-child(3){width:8%}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:280px;overflow:auto;margin:0;font-size:12px}.passed{color:#18783c;font-weight:bold}.failed{color:#b91c1c;font-weight:bold}button{padding:8px;margin:12px 5px 12px 0}</style><h1>QA-04 | Informe de calidad de datos</h1><p>Resultados reales de Playwright · 2026-12-04T15:16:14.688Z</p><section><div>total<strong>35</strong></div><div>ejecutadas<strong>35</strong></div><div>aprobadas<strong>13</strong></div><div>fallidas<strong>22</strong></div><div>otras<strong>0</strong></div><div>no ejecutadas<strong>0</strong></div><div>estado general<strong>failed</strong></div></section><p>Una prueba falla cuando los datos incumplen la regla de calidad. Los casos borde usan datos independientes.</p><button onclick="filtrar('')">Todas</button><button onclick="filtrar('passed')">Aprobadas</button><button onclick="filtrar('failed')">Fallidas</button><table><thead><tr><th>N°</th><th>Prueba</th><th>Estado</th><th>Dato original</th><th>Dato migrado</th><th>Esperado</th><th>Obtenido</th></tr></thead><tbody><tr data-status="failed"><td>1</td><td>Validar calidad: ID_DUPLICADO (ID 1)</td><td class="failed">FAILED</td><td><pre>[
+  {
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;valor&quot;: &quot;1&quot;
+  }
+]</pre></td><td><pre>[
+  {
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;valor&quot;: &quot;1&quot;
+  },
+  {
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;valor&quot;: &quot;1&quot;
+  }
+]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>[
+  {
+    &quot;tipo&quot;: &quot;ID_DUPLICADO&quot;,
+    &quot;id_cliente&quot;: &quot;1&quot;,
+    &quot;campo&quot;: &quot;id_cliente&quot;,
+    &quot;original&quot;: 1,
+    &quot;actual&quot;: 2
+  }
+]</pre><details><summary>Error de Playwright</summary><pre>Error: Inconsistencia detectada: ID_DUPLICADO (ID 1)
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoHaveLength[2m([22m[32mexpected[39m[2m)[22m
+
+Expected length: [32m0[39m
+Received length: [31m1[39m
+Received array:  [31m[{&quot;actual&quot;: 2, &quot;campo&quot;: &quot;id_cliente&quot;, &quot;id_cliente&quot;: &quot;1&quot;, &quot;original&quot;: 1, &quot;tipo&quot;: &quot;ID_DUPLICADO&quot;}][39m</pre></details></td></tr><tr data-status="failed"><td>2</td><td>Validar calidad: RUT_DUPLICADO (ID 1,2)</td><td class="failed">FAILED</td><td><pre>[
+  {
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;valor&quot;: &quot;12000001-2&quot;
+  },
+  {
+    &quot;id&quot;: &quot;2&quot;,
+    &quot;valor&quot;: &quot;12000002-0&quot;
+  }
+]</pre></td><td><pre>[
+  {
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;valor&quot;: &quot;12000001-2&quot;
+  },
+  {
+    &quot;id&quot;: &quot;2&quot;,
+    &quot;valor&quot;: &quot;12000001-2&quot;
+  },
+  {
+    &quot;id&quot;: &quot;1&quot;,
+    &quot;valor&quot;: &quot;12000001-2&quot;
+  }
+]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>[
+  {
+    &quot;tipo&quot;: &quot;RUT_DUPLICADO&quot;,
+    &quot;id_cliente&quot;: &quot;1,2&quot;,
+    &quot;campo&quot;: &quot;rut&quot;,
+    &quot;original&quot;: null,
+    &quot;actual&quot;: &quot;12000001-2&quot;
+  }
+]</pre><details><summary>Error de Playwright</summary><pre>Error: Inconsistencia detectada: RUT_DUPLICADO (ID 1,2)
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoHaveLength[2m([22m[32mexpected[39m[2m)[22m
+
+Expected length: [32m0[39m
+Received length: [31m1[39m
+Received array:  [31m[{&quot;actual&quot;: &quot;12000001-2&quot;, &quot;campo&quot;: &quot;rut&quot;, &quot;id_cliente&quot;: &quot;1,2&quot;, &quot;original&quot;: null, &quot;tipo&quot;: &quot;RUT_DUPLICADO&quot;}][39m</pre></details></td></tr><tr data-status="failed"><td>3</td><td>Validar calidad: CORREO_INVALIDO (ID 3)</td><td class="failed">FAILED</td><td><pre>[
+  {
+    &quot;id&quot;: &quot;3&quot;,
+    &quot;valor&quot;: &quot;cliente3@example.com&quot;
+  }
+]</pre></td><td><pre>[
+  {
+    &quot;id&quot;: &quot;3&quot;,
+    &quot;valor&quot;: &quot;cliente3.example.com&quot;
+  }
+]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>[
+  {
+    &quot;tipo&quot;: &quot;CORREO_INVALIDO&quot;,
+    &quot;id_cliente&quot;: &quot;3&quot;,
+    &quot;campo&quot;: &quot;correo&quot;,
+    &quot;original&quot;: &quot;cliente3@example.com&quot;,
+    &quot;actual&quot;: &quot;cliente3.example.com&quot;
+  }
+]</pre><details><summary>Error de Playwright</summary><pre>Error: Inconsistencia detectada: CORREO_INVALIDO (ID 3)
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoHaveLength[2m([22m[32mexpected[39m[2m)[22m
+
+Expected length: [32m0[39m
+Received length: [31m1[39m
+Received array:  [31m[{&quot;actual&quot;: &quot;cliente3.example.com&quot;, &quot;campo&quot;: &quot;correo&quot;, &quot;id_cliente&quot;: &quot;3&quot;, &quot;original&quot;: &quot;cliente3@example.com&quot;, &quot;tipo&quot;: &quot;CORREO_INVALIDO&quot;}][39m</pre></details></td></tr><tr data-status="failed"><td>4</td><td>Validar calidad: CORREO_INVALIDO (ID 4)</td><td class="failed">FAILED</td><td><pre>[
+  {
+    &quot;id&quot;: &quot;4&quot;,
+    &quot;valor&quot;: &quot;cliente4@example.com&quot;
+  }
+]</pre></td><td><pre>[
+  {
+    &quot;id&quot;: &quot;4&quot;,
+    &quot;valor&quot;: &quot;cliente4@dominio&quot;
+  }
+]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>[
+  {
+    &quot;tipo&quot;: &quot;CORREO_INVALIDO&quot;,
+    &quot;id_cliente&quot;: &quot;4&quot;,
+    &quot;campo&quot;: &quot;correo&quot;,
+    &quot;original&quot;: &quot;cliente4@example.com&quot;,
+    &quot;actual&quot;: &quot;cliente4@dominio&quot;
+  }
+]</pre><details><summary>Error de Playwright</summary><pre>Error: Inconsistencia detectada: CORREO_INVALIDO (ID 4)
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoHaveLength[2m([22m[32mexpected[39m[2m)[22m
+
+Expected length: [32m0[39m
+Received length: [31m1[39m
+Received array:  [31m[{&quot;actual&quot;: &quot;cliente4@dominio&quot;, &quot;campo&quot;: &quot;correo&quot;, &quot;id_cliente&quot;: &quot;4&quot;, &quot;original&quot;: &quot;cliente4@example.com&quot;, &quot;tipo&quot;: &quot;CORREO_INVALIDO&quot;}][39m</pre></details></td></tr><tr data-status="failed"><td>5</td><td>Validar calidad: DIFERENCIA_SALDO (ID 5)</td><td class="failed">FAILED</td><td><pre>[
+  {
+    &quot;id&quot;: &quot;5&quot;,
+    &quot;valor&quot;: &quot;50000&quot;
+  }
+]</pre></td><td><pre>[
+  {
+    &quot;id&quot;: &quot;5&quot;,
+    &quot;valor&quot;: &quot;51000&quot;
+  }
+]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>[
+  {
+    &quot;tipo&quot;: &quot;DIFERENCIA_SALDO&quot;,
+    &quot;id_cliente&quot;: &quot;5&quot;,
+    &quot;campo&quot;: &quot;saldo&quot;,
+    &quot;original&quot;: &quot;50000&quot;,
+    &quot;actual&quot;: &quot;51000&quot;
+  }
+]</pre><details><summary>Error de Playwright</summary><pre>Error: Inconsistencia detectada: DIFERENCIA_SALDO (ID 5)
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoHaveLength[2m([22m[32mexpected[39m[2m)[22m
+
+Expected length: [32m0[39m
+Received length: [31m1[39m
+Received array:  [31m[{&quot;actual&quot;: &quot;51000&quot;, &quot;campo&quot;: &quot;saldo&quot;, &quot;id_cliente&quot;: &quot;5&quot;, &quot;original&quot;: &quot;50000&quot;, &quot;tipo&quot;: &quot;DIFERENCIA_SALDO&quot;}][39m</pre></details></td></tr><tr data-status="failed"><td>6</td><td>Validar calidad: DIFERENCIA_SALDO (ID 6)</td><td class="failed">FAILED</td><td><pre>[
+  {
+    &quot;id&quot;: &quot;6&quot;,
+    &quot;valor&quot;: &quot;60000&quot;
+  }
+]</pre></td><td><pre>[
+  {
+    &quot;id&quot;: &quot;6&quot;,
+    &quot;valor&quot;: &quot;59000&quot;
+  }
+]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>[
+  {
+    &quot;tipo&quot;: &quot;DIFERENCIA_SALDO&quot;,
+    &quot;id_cliente&quot;: &quot;6&quot;,
+    &quot;campo&quot;: &quot;saldo&quot;,
+    &quot;original&quot;: &quot;60000&quot;,
+    &quot;actual&quot;: &quot;59000&quot;
+  }
+]</pre><details><summary>Error de Playwright</summary><pre>Error: Inconsistencia detectada: DIFERENCIA_SALDO (ID 6)
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoHaveLength[2m([22m[32mexpected[39m[2m)[22m
+
+Expected length: [32m0[39m
+Received length: [31m1[39m
+Received array:  [31m[{&quot;actual&quot;: &quot;59000&quot;, &quot;campo&quot;: &quot;saldo&quot;, &quot;id_cliente&quot;: &quot;6&quot;, &quot;original&quot;: &quot;60000&quot;, &quot;tipo&quot;: &quot;DIFERENCIA_SALDO&quot;}][39m</pre></details></td></tr><tr data-status="failed"><td>7</td><td>Validar calidad: CLIENTE_FALTANTE (ID 7)</td><td class="failed">FAILED</td><td><pre>[
+  {
+    &quot;id&quot;: &quot;7&quot;,
+    &quot;valor&quot;: &quot;7&quot;
+  }
+]</pre></td><td><pre>[]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>[
+  {
+    &quot;tipo&quot;: &quot;CLIENTE_FALTANTE&quot;,
+    &quot;id_cliente&quot;: &quot;7&quot;,
+    &quot;campo&quot;: &quot;id_cliente&quot;,
+    &quot;original&quot;: &quot;7&quot;,
+    &quot;actual&quot;: null
+  }
+]</pre><details><summary>Error de Playwright</summary><pre>Error: Inconsistencia detectada: CLIENTE_FALTANTE (ID 7)
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoHaveLength[2m([22m[32mexpected[39m[2m)[22m
+
+Expected length: [32m0[39m
+Received length: [31m1[39m
+Received array:  [31m[{&quot;actual&quot;: null, &quot;campo&quot;: &quot;id_cliente&quot;, &quot;id_cliente&quot;: &quot;7&quot;, &quot;original&quot;: &quot;7&quot;, &quot;tipo&quot;: &quot;CLIENTE_FALTANTE&quot;}][39m</pre></details></td></tr><tr data-status="failed"><td>8</td><td>Validar calidad: CORREO_VACIO (ID 8)</td><td class="failed">FAILED</td><td><pre>[
+  {
+    &quot;id&quot;: &quot;8&quot;,
+    &quot;valor&quot;: &quot;cliente8@example.com&quot;
+  }
+]</pre></td><td><pre>[
+  {
+    &quot;id&quot;: &quot;8&quot;,
+    &quot;valor&quot;: &quot;&quot;
+  }
+]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>[
+  {
+    &quot;tipo&quot;: &quot;CORREO_VACIO&quot;,
+    &quot;id_cliente&quot;: &quot;8&quot;,
+    &quot;campo&quot;: &quot;correo&quot;,
+    &quot;original&quot;: &quot;cliente8@example.com&quot;,
+    &quot;actual&quot;: &quot;&quot;
+  }
+]</pre><details><summary>Error de Playwright</summary><pre>Error: Inconsistencia detectada: CORREO_VACIO (ID 8)
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoHaveLength[2m([22m[32mexpected[39m[2m)[22m
+
+Expected length: [32m0[39m
+Received length: [31m1[39m
+Received array:  [31m[{&quot;actual&quot;: &quot;&quot;, &quot;campo&quot;: &quot;correo&quot;, &quot;id_cliente&quot;: &quot;8&quot;, &quot;original&quot;: &quot;cliente8@example.com&quot;, &quot;tipo&quot;: &quot;CORREO_VACIO&quot;}][39m</pre></details></td></tr><tr data-status="failed"><td>9</td><td>Validar calidad: SALDO_VACIO (ID 9)</td><td class="failed">FAILED</td><td><pre>[
+  {
+    &quot;id&quot;: &quot;9&quot;,
+    &quot;valor&quot;: &quot;90000&quot;
+  }
+]</pre></td><td><pre>[
+  {
+    &quot;id&quot;: &quot;9&quot;,
+    &quot;valor&quot;: &quot;&quot;
+  }
+]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>[
+  {
+    &quot;tipo&quot;: &quot;SALDO_VACIO&quot;,
+    &quot;id_cliente&quot;: &quot;9&quot;,
+    &quot;campo&quot;: &quot;saldo&quot;,
+    &quot;original&quot;: &quot;90000&quot;,
+    &quot;actual&quot;: &quot;&quot;
+  }
+]</pre><details><summary>Error de Playwright</summary><pre>Error: Inconsistencia detectada: SALDO_VACIO (ID 9)
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoHaveLength[2m([22m[32mexpected[39m[2m)[22m
+
+Expected length: [32m0[39m
+Received length: [31m1[39m
+Received array:  [31m[{&quot;actual&quot;: &quot;&quot;, &quot;campo&quot;: &quot;saldo&quot;, &quot;id_cliente&quot;: &quot;9&quot;, &quot;original&quot;: &quot;90000&quot;, &quot;tipo&quot;: &quot;SALDO_VACIO&quot;}][39m</pre></details></td></tr><tr data-status="failed"><td>10</td><td>Validar calidad: SALDO_INVALIDO (ID 10)</td><td class="failed">FAILED</td><td><pre>[
+  {
+    &quot;id&quot;: &quot;10&quot;,
+    &quot;valor&quot;: &quot;100000&quot;
+  }
+]</pre></td><td><pre>[
+  {
+    &quot;id&quot;: &quot;10&quot;,
+    &quot;valor&quot;: &quot;ABC&quot;
+  }
+]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>[
+  {
+    &quot;tipo&quot;: &quot;SALDO_INVALIDO&quot;,
+    &quot;id_cliente&quot;: &quot;10&quot;,
+    &quot;campo&quot;: &quot;saldo&quot;,
+    &quot;original&quot;: &quot;100000&quot;,
+    &quot;actual&quot;: &quot;ABC&quot;
+  }
+]</pre><details><summary>Error de Playwright</summary><pre>Error: Inconsistencia detectada: SALDO_INVALIDO (ID 10)
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoHaveLength[2m([22m[32mexpected[39m[2m)[22m
+
+Expected length: [32m0[39m
+Received length: [31m1[39m
+Received array:  [31m[{&quot;actual&quot;: &quot;ABC&quot;, &quot;campo&quot;: &quot;saldo&quot;, &quot;id_cliente&quot;: &quot;10&quot;, &quot;original&quot;: &quot;100000&quot;, &quot;tipo&quot;: &quot;SALDO_INVALIDO&quot;}][39m</pre></details></td></tr><tr data-status="failed"><td>11</td><td>Validar calidad: CLIENTE_ADICIONAL (ID 99)</td><td class="failed">FAILED</td><td><pre>[]</pre></td><td><pre>[
+  {
+    &quot;id&quot;: &quot;99&quot;,
+    &quot;valor&quot;: &quot;99&quot;
+  }
+]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>[
+  {
+    &quot;tipo&quot;: &quot;CLIENTE_ADICIONAL&quot;,
+    &quot;id_cliente&quot;: &quot;99&quot;,
+    &quot;campo&quot;: &quot;id_cliente&quot;,
+    &quot;original&quot;: null,
+    &quot;actual&quot;: &quot;99&quot;
+  }
+]</pre><details><summary>Error de Playwright</summary><pre>Error: Inconsistencia detectada: CLIENTE_ADICIONAL (ID 99)
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoHaveLength[2m([22m[32mexpected[39m[2m)[22m
+
+Expected length: [32m0[39m
+Received length: [31m1[39m
+Received array:  [31m[{&quot;actual&quot;: &quot;99&quot;, &quot;campo&quot;: &quot;id_cliente&quot;, &quot;id_cliente&quot;: &quot;99&quot;, &quot;original&quot;: null, &quot;tipo&quot;: &quot;CLIENTE_ADICIONAL&quot;}][39m</pre></details></td></tr><tr data-status="passed"><td>12</td><td>Sin falso positivo: 11</td><td class="passed">PASSED</td><td><pre>[
+  {
+    &quot;id_cliente&quot;: &quot;11&quot;,
+    &quot;rut&quot;: &quot;12000011-K&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente11@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;110000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  }
+]</pre></td><td><pre>[
+  {
+    &quot;id_cliente&quot;: &quot;11&quot;,
+    &quot;rut&quot;: &quot;12000011-K&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;CLIENTE11@EXAMPLE.COM&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;110000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  }
+]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>[]</pre></td></tr><tr data-status="passed"><td>13</td><td>Sin falso positivo: 12</td><td class="passed">PASSED</td><td><pre>[
+  {
+    &quot;id_cliente&quot;: &quot;12&quot;,
+    &quot;rut&quot;: &quot;12000012-8&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente12@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;120000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  }
+]</pre></td><td><pre>[
+  {
+    &quot;id_cliente&quot;: &quot;12&quot;,
+    &quot;rut&quot;: &quot;12000012-8&quot;,
+    &quot;nombre&quot;: &quot; Camila &quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente12@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;120000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  }
+]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>[]</pre></td></tr><tr data-status="passed"><td>14</td><td>Sin falso positivo: 13</td><td class="passed">PASSED</td><td><pre>[
+  {
+    &quot;id_cliente&quot;: &quot;13&quot;,
+    &quot;rut&quot;: &quot;12000013-6&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente13@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;130000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  }
+]</pre></td><td><pre>[
+  {
+    &quot;id_cliente&quot;: &quot;13&quot;,
+    &quot;rut&quot;: &quot;12.000.013-6&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente13@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;130000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  }
+]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>[]</pre></td></tr><tr data-status="passed"><td>15</td><td>Sin falso positivo: 14</td><td class="passed">PASSED</td><td><pre>[
+  {
+    &quot;id_cliente&quot;: &quot;14&quot;,
+    &quot;rut&quot;: &quot;12000014-4&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente14@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;140000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  }
+]</pre></td><td><pre>[
+  {
+    &quot;id_cliente&quot;: &quot;14&quot;,
+    &quot;rut&quot;: &quot;12000014-4&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente14@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;140000.00&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  }
+]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>[]</pre></td></tr><tr data-status="passed"><td>16</td><td>Sin falso positivo: 15</td><td class="passed">PASSED</td><td><pre>[
+  {
+    &quot;id_cliente&quot;: &quot;15&quot;,
+    &quot;rut&quot;: &quot;12000015-2&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente15@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;150000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  }
+]</pre></td><td><pre>[
+  {
+    &quot;id_cliente&quot;: &quot;15&quot;,
+    &quot;rut&quot;: &quot;12000015-2&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente15@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;150000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  }
+]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>[]</pre></td></tr><tr data-status="passed"><td>17</td><td>Sin falso positivo: 16</td><td class="passed">PASSED</td><td><pre>[
+  {
+    &quot;id_cliente&quot;: &quot;16&quot;,
+    &quot;rut&quot;: &quot;12000016-0&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente16@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;160000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  }
+]</pre></td><td><pre>[
+  {
+    &quot;id_cliente&quot;: &quot;16&quot;,
+    &quot;rut&quot;: &quot;12000016-0&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente16@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;160000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  }
+]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>[]</pre></td></tr><tr data-status="passed"><td>18</td><td>Sin falso positivo: 17</td><td class="passed">PASSED</td><td><pre>[
+  {
+    &quot;id_cliente&quot;: &quot;17&quot;,
+    &quot;rut&quot;: &quot;12000017-9&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente17@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;170000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  }
+]</pre></td><td><pre>[
+  {
+    &quot;id_cliente&quot;: &quot;17&quot;,
+    &quot;rut&quot;: &quot;12000017-9&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente17@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;170000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  }
+]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>[]</pre></td></tr><tr data-status="passed"><td>19</td><td>Sin falso positivo: 18</td><td class="passed">PASSED</td><td><pre>[
+  {
+    &quot;id_cliente&quot;: &quot;18&quot;,
+    &quot;rut&quot;: &quot;12000018-7&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente18@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;180000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  }
+]</pre></td><td><pre>[
+  {
+    &quot;id_cliente&quot;: &quot;18&quot;,
+    &quot;rut&quot;: &quot;12000018-7&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente18@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;180000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  }
+]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>[]</pre></td></tr><tr data-status="failed"><td>20</td><td>Informe completo</td><td class="failed">FAILED</td><td><pre>[
+  {
+    &quot;id_cliente&quot;: &quot;1&quot;,
+    &quot;rut&quot;: &quot;12000001-2&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente1@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;10000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;2&quot;,
+    &quot;rut&quot;: &quot;12000002-0&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente2@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;20000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;3&quot;,
+    &quot;rut&quot;: &quot;12000003-9&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente3@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;30000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;4&quot;,
+    &quot;rut&quot;: &quot;12000004-7&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente4@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;40000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;5&quot;,
+    &quot;rut&quot;: &quot;12000005-5&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente5@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;50000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;6&quot;,
+    &quot;rut&quot;: &quot;12000006-3&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente6@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;60000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;7&quot;,
+    &quot;rut&quot;: &quot;12000007-1&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente7@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;70000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;8&quot;,
+    &quot;rut&quot;: &quot;12000008-K&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente8@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;80000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;9&quot;,
+    &quot;rut&quot;: &quot;12000009-8&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente9@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;90000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;10&quot;,
+    &quot;rut&quot;: &quot;12000010-1&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente10@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;100000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;11&quot;,
+    &quot;rut&quot;: &quot;12000011-K&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente11@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;110000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;12&quot;,
+    &quot;rut&quot;: &quot;12000012-8&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente12@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;120000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;13&quot;,
+    &quot;rut&quot;: &quot;12000013-6&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente13@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;130000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;14&quot;,
+    &quot;rut&quot;: &quot;12000014-4&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente14@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;140000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;15&quot;,
+    &quot;rut&quot;: &quot;12000015-2&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente15@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;150000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;16&quot;,
+    &quot;rut&quot;: &quot;12000016-0&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente16@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;160000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;17&quot;,
+    &quot;rut&quot;: &quot;12000017-9&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente17@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;170000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;18&quot;,
+    &quot;rut&quot;: &quot;12000018-7&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente18@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;180000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  }
+]</pre></td><td><pre>[
+  {
+    &quot;id_cliente&quot;: &quot;1&quot;,
+    &quot;rut&quot;: &quot;12000001-2&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente1@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;10000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;99&quot;,
+    &quot;rut&quot;: &quot;99999999-9&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;extra@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;160000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;18&quot;,
+    &quot;rut&quot;: &quot;12000018-7&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente18@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;180000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;17&quot;,
+    &quot;rut&quot;: &quot;12000017-9&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente17@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;170000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;16&quot;,
+    &quot;rut&quot;: &quot;12000016-0&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente16@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;160000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;15&quot;,
+    &quot;rut&quot;: &quot;12000015-2&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente15@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;150000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;14&quot;,
+    &quot;rut&quot;: &quot;12000014-4&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente14@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;140000.00&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;13&quot;,
+    &quot;rut&quot;: &quot;12.000.013-6&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente13@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;130000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;12&quot;,
+    &quot;rut&quot;: &quot;12000012-8&quot;,
+    &quot;nombre&quot;: &quot; Camila &quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente12@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;120000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;11&quot;,
+    &quot;rut&quot;: &quot;12000011-K&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;CLIENTE11@EXAMPLE.COM&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;110000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;10&quot;,
+    &quot;rut&quot;: &quot;12000010-1&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente10@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;ABC&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;9&quot;,
+    &quot;rut&quot;: &quot;12000009-8&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente9@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;8&quot;,
+    &quot;rut&quot;: &quot;12000008-K&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;80000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;6&quot;,
+    &quot;rut&quot;: &quot;12000006-3&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente6@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;59000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;5&quot;,
+    &quot;rut&quot;: &quot;12000005-5&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente5@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;51000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;4&quot;,
+    &quot;rut&quot;: &quot;12000004-7&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente4@dominio&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;40000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;3&quot;,
+    &quot;rut&quot;: &quot;12000003-9&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente3.example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;30000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;2&quot;,
+    &quot;rut&quot;: &quot;12000001-2&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente2@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;20000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;1&quot;,
+    &quot;rut&quot;: &quot;12000001-2&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente1@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;10000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  }
+]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>{
+  &quot;registros_origen&quot;: 18,
+  &quot;registros_destino&quot;: 19,
+  &quot;total_inconsistencias&quot;: 11,
+  &quot;inconsistencias&quot;: [
+    {
+      &quot;tipo&quot;: &quot;ID_DUPLICADO&quot;,
+      &quot;id_cliente&quot;: &quot;1&quot;,
+      &quot;campo&quot;: &quot;id_cliente&quot;,
+      &quot;original&quot;: 1,
+      &quot;actual&quot;: 2
+    },
+    {
+      &quot;tipo&quot;: &quot;CLIENTE_ADICIONAL&quot;,
+      &quot;id_cliente&quot;: &quot;99&quot;,
+      &quot;campo&quot;: &quot;id_cliente&quot;,
+      &quot;original&quot;: null,
+      &quot;actual&quot;: &quot;99&quot;
+    },
+    {
+      &quot;tipo&quot;: &quot;RUT_DUPLICADO&quot;,
+      &quot;id_cliente&quot;: &quot;1,2&quot;,
+      &quot;campo&quot;: &quot;rut&quot;,
+      &quot;original&quot;: null,
+      &quot;actual&quot;: &quot;12000001-2&quot;
+    },
+    {
+      &quot;tipo&quot;: &quot;CORREO_INVALIDO&quot;,
+      &quot;id_cliente&quot;: &quot;3&quot;,
+      &quot;campo&quot;: &quot;correo&quot;,
+      &quot;original&quot;: &quot;cliente3@example.com&quot;,
+      &quot;actual&quot;: &quot;cliente3.example.com&quot;
+    },
+    {
+      &quot;tipo&quot;: &quot;CORREO_INVALIDO&quot;,
+      &quot;id_cliente&quot;: &quot;4&quot;,
+      &quot;campo&quot;: &quot;correo&quot;,
+      &quot;original&quot;: &quot;cliente4@example.com&quot;,
+      &quot;actual&quot;: &quot;cliente4@dominio&quot;
+    },
+    {
+      &quot;tipo&quot;: &quot;DIFERENCIA_SALDO&quot;,
+      &quot;id_cliente&quot;: &quot;5&quot;,
+      &quot;campo&quot;: &quot;saldo&quot;,
+      &quot;original&quot;: &quot;50000&quot;,
+      &quot;actual&quot;: &quot;51000&quot;
+    },
+    {
+      &quot;tipo&quot;: &quot;DIFERENCIA_SALDO&quot;,
+      &quot;id_cliente&quot;: &quot;6&quot;,
+      &quot;campo&quot;: &quot;saldo&quot;,
+      &quot;original&quot;: &quot;60000&quot;,
+      &quot;actual&quot;: &quot;59000&quot;
+    },
+    {
+      &quot;tipo&quot;: &quot;CLIENTE_FALTANTE&quot;,
+      &quot;id_cliente&quot;: &quot;7&quot;,
+      &quot;campo&quot;: &quot;id_cliente&quot;,
+      &quot;original&quot;: &quot;7&quot;,
+      &quot;actual&quot;: null
+    },
+    {
+      &quot;tipo&quot;: &quot;CORREO_VACIO&quot;,
+      &quot;id_cliente&quot;: &quot;8&quot;,
+      &quot;campo&quot;: &quot;correo&quot;,
+      &quot;original&quot;: &quot;cliente8@example.com&quot;,
+      &quot;actual&quot;: &quot;&quot;
+    },
+    {
+      &quot;tipo&quot;: &quot;SALDO_VACIO&quot;,
+      &quot;id_cliente&quot;: &quot;9&quot;,
+      &quot;campo&quot;: &quot;saldo&quot;,
+      &quot;original&quot;: &quot;90000&quot;,
+      &quot;actual&quot;: &quot;&quot;
+    },
+    {
+      &quot;tipo&quot;: &quot;SALDO_INVALIDO&quot;,
+      &quot;id_cliente&quot;: &quot;10&quot;,
+      &quot;campo&quot;: &quot;saldo&quot;,
+      &quot;original&quot;: &quot;100000&quot;,
+      &quot;actual&quot;: &quot;ABC&quot;
+    }
+  ]
+}</pre><details><summary>Error de Playwright</summary><pre>Error: La migracion contiene inconsistencias
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoHaveLength[2m([22m[32mexpected[39m[2m)[22m
+
+Expected length: [32m0[39m
+Received length: [31m11[39m
+Received array:  [31m[{&quot;actual&quot;: 2, &quot;campo&quot;: &quot;id_cliente&quot;, &quot;id_cliente&quot;: &quot;1&quot;, &quot;original&quot;: 1, &quot;tipo&quot;: &quot;ID_DUPLICADO&quot;}, {&quot;actual&quot;: &quot;99&quot;, &quot;campo&quot;: &quot;id_cliente&quot;, &quot;id_cliente&quot;: &quot;99&quot;, &quot;original&quot;: null, &quot;tipo&quot;: &quot;CLIENTE_ADICIONAL&quot;}, {&quot;actual&quot;: &quot;12000001-2&quot;, &quot;campo&quot;: &quot;rut&quot;, &quot;id_cliente&quot;: &quot;1,2&quot;, &quot;original&quot;: null, &quot;tipo&quot;: &quot;RUT_DUPLICADO&quot;}, {&quot;actual&quot;: &quot;cliente3.example.com&quot;, &quot;campo&quot;: &quot;correo&quot;, &quot;id_cliente&quot;: &quot;3&quot;, &quot;original&quot;: &quot;cliente3@example.com&quot;, &quot;tipo&quot;: &quot;CORREO_INVALIDO&quot;}, {&quot;actual&quot;: &quot;cliente4@dominio&quot;, &quot;campo&quot;: &quot;correo&quot;, &quot;id_cliente&quot;: &quot;4&quot;, &quot;original&quot;: &quot;cliente4@example.com&quot;, &quot;tipo&quot;: &quot;CORREO_INVALIDO&quot;}, {&quot;actual&quot;: &quot;51000&quot;, &quot;campo&quot;: &quot;saldo&quot;, &quot;id_cliente&quot;: &quot;5&quot;, &quot;original&quot;: &quot;50000&quot;, &quot;tipo&quot;: &quot;DIFERENCIA_SALDO&quot;}, {&quot;actual&quot;: &quot;59000&quot;, &quot;campo&quot;: &quot;saldo&quot;, &quot;id_cliente&quot;: &quot;6&quot;, &quot;original&quot;: &quot;60000&quot;, &quot;tipo&quot;: &quot;DIFERENCIA_SALDO&quot;}, {&quot;actual&quot;: null, &quot;campo&quot;: &quot;id_cliente&quot;, &quot;id_cliente&quot;: &quot;7&quot;, &quot;original&quot;: &quot;7&quot;, &quot;tipo&quot;: &quot;CLIENTE_FALTANTE&quot;}, {&quot;actual&quot;: &quot;&quot;, &quot;campo&quot;: &quot;correo&quot;, &quot;id_cliente&quot;: &quot;8&quot;, &quot;original&quot;: &quot;cliente8@example.com&quot;, &quot;tipo&quot;: &quot;CORREO_VACIO&quot;}, {&quot;actual&quot;: &quot;&quot;, &quot;campo&quot;: &quot;saldo&quot;, &quot;id_cliente&quot;: &quot;9&quot;, &quot;original&quot;: &quot;90000&quot;, &quot;tipo&quot;: &quot;SALDO_VACIO&quot;}, …][39m</pre></details></td></tr><tr data-status="passed"><td>21</td><td>Origen contra origen</td><td class="passed">PASSED</td><td><pre>[
+  {
+    &quot;id_cliente&quot;: &quot;1&quot;,
+    &quot;rut&quot;: &quot;12000001-2&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente1@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;10000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;2&quot;,
+    &quot;rut&quot;: &quot;12000002-0&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente2@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;20000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;3&quot;,
+    &quot;rut&quot;: &quot;12000003-9&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente3@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;30000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;4&quot;,
+    &quot;rut&quot;: &quot;12000004-7&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente4@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;40000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;5&quot;,
+    &quot;rut&quot;: &quot;12000005-5&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente5@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;50000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;6&quot;,
+    &quot;rut&quot;: &quot;12000006-3&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente6@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;60000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;7&quot;,
+    &quot;rut&quot;: &quot;12000007-1&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente7@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;70000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;8&quot;,
+    &quot;rut&quot;: &quot;12000008-K&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente8@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;80000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;9&quot;,
+    &quot;rut&quot;: &quot;12000009-8&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente9@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;90000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;10&quot;,
+    &quot;rut&quot;: &quot;12000010-1&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente10@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;100000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;11&quot;,
+    &quot;rut&quot;: &quot;12000011-K&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente11@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;110000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;12&quot;,
+    &quot;rut&quot;: &quot;12000012-8&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente12@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;120000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;13&quot;,
+    &quot;rut&quot;: &quot;12000013-6&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente13@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;130000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;14&quot;,
+    &quot;rut&quot;: &quot;12000014-4&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente14@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;140000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;15&quot;,
+    &quot;rut&quot;: &quot;12000015-2&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente15@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;150000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;16&quot;,
+    &quot;rut&quot;: &quot;12000016-0&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente16@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;160000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;17&quot;,
+    &quot;rut&quot;: &quot;12000017-9&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente17@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;170000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;18&quot;,
+    &quot;rut&quot;: &quot;12000018-7&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente18@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;180000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  }
+]</pre></td><td><pre>[
+  {
+    &quot;id_cliente&quot;: &quot;1&quot;,
+    &quot;rut&quot;: &quot;12000001-2&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente1@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;10000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;2&quot;,
+    &quot;rut&quot;: &quot;12000002-0&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente2@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;20000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;3&quot;,
+    &quot;rut&quot;: &quot;12000003-9&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente3@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;30000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;4&quot;,
+    &quot;rut&quot;: &quot;12000004-7&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente4@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;40000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;5&quot;,
+    &quot;rut&quot;: &quot;12000005-5&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente5@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;50000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;6&quot;,
+    &quot;rut&quot;: &quot;12000006-3&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente6@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;60000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;7&quot;,
+    &quot;rut&quot;: &quot;12000007-1&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente7@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;70000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;8&quot;,
+    &quot;rut&quot;: &quot;12000008-K&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente8@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;80000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;9&quot;,
+    &quot;rut&quot;: &quot;12000009-8&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente9@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;90000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;10&quot;,
+    &quot;rut&quot;: &quot;12000010-1&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente10@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;100000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;11&quot;,
+    &quot;rut&quot;: &quot;12000011-K&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente11@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;110000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;12&quot;,
+    &quot;rut&quot;: &quot;12000012-8&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente12@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;120000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;13&quot;,
+    &quot;rut&quot;: &quot;12000013-6&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente13@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;130000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;14&quot;,
+    &quot;rut&quot;: &quot;12000014-4&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente14@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;140000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;15&quot;,
+    &quot;rut&quot;: &quot;12000015-2&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente15@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;150000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;16&quot;,
+    &quot;rut&quot;: &quot;12000016-0&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente16@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;160000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;17&quot;,
+    &quot;rut&quot;: &quot;12000017-9&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente17@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;170000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;18&quot;,
+    &quot;rut&quot;: &quot;12000018-7&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente18@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;180000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  }
+]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>{
+  &quot;registros_origen&quot;: 18,
+  &quot;registros_destino&quot;: 18,
+  &quot;total_inconsistencias&quot;: 0,
+  &quot;inconsistencias&quot;: []
+}</pre></td></tr><tr data-status="passed"><td>22</td><td>Orden invertido</td><td class="passed">PASSED</td><td><pre>[
+  {
+    &quot;id_cliente&quot;: &quot;1&quot;,
+    &quot;rut&quot;: &quot;12000001-2&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente1@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;10000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;2&quot;,
+    &quot;rut&quot;: &quot;12000002-0&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente2@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;20000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;3&quot;,
+    &quot;rut&quot;: &quot;12000003-9&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente3@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;30000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;4&quot;,
+    &quot;rut&quot;: &quot;12000004-7&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente4@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;40000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;5&quot;,
+    &quot;rut&quot;: &quot;12000005-5&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente5@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;50000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;6&quot;,
+    &quot;rut&quot;: &quot;12000006-3&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente6@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;60000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;7&quot;,
+    &quot;rut&quot;: &quot;12000007-1&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente7@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;70000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;8&quot;,
+    &quot;rut&quot;: &quot;12000008-K&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente8@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;80000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;9&quot;,
+    &quot;rut&quot;: &quot;12000009-8&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente9@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;90000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;10&quot;,
+    &quot;rut&quot;: &quot;12000010-1&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente10@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;100000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;11&quot;,
+    &quot;rut&quot;: &quot;12000011-K&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente11@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;110000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;12&quot;,
+    &quot;rut&quot;: &quot;12000012-8&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente12@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;120000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;13&quot;,
+    &quot;rut&quot;: &quot;12000013-6&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente13@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;130000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;14&quot;,
+    &quot;rut&quot;: &quot;12000014-4&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente14@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;140000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;15&quot;,
+    &quot;rut&quot;: &quot;12000015-2&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente15@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;150000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;16&quot;,
+    &quot;rut&quot;: &quot;12000016-0&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente16@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;160000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;17&quot;,
+    &quot;rut&quot;: &quot;12000017-9&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente17@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;170000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;18&quot;,
+    &quot;rut&quot;: &quot;12000018-7&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente18@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;180000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  }
+]</pre></td><td><pre>[
+  {
+    &quot;id_cliente&quot;: &quot;18&quot;,
+    &quot;rut&quot;: &quot;12000018-7&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente18@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;180000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;17&quot;,
+    &quot;rut&quot;: &quot;12000017-9&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente17@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;170000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;16&quot;,
+    &quot;rut&quot;: &quot;12000016-0&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente16@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;160000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;15&quot;,
+    &quot;rut&quot;: &quot;12000015-2&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente15@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;150000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;14&quot;,
+    &quot;rut&quot;: &quot;12000014-4&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente14@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;140000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;13&quot;,
+    &quot;rut&quot;: &quot;12000013-6&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente13@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;130000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;12&quot;,
+    &quot;rut&quot;: &quot;12000012-8&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente12@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;120000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;11&quot;,
+    &quot;rut&quot;: &quot;12000011-K&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente11@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;110000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;10&quot;,
+    &quot;rut&quot;: &quot;12000010-1&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente10@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;100000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;9&quot;,
+    &quot;rut&quot;: &quot;12000009-8&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente9@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;90000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;8&quot;,
+    &quot;rut&quot;: &quot;12000008-K&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente8@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;80000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;7&quot;,
+    &quot;rut&quot;: &quot;12000007-1&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente7@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;70000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;6&quot;,
+    &quot;rut&quot;: &quot;12000006-3&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente6@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;60000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;5&quot;,
+    &quot;rut&quot;: &quot;12000005-5&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente5@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;50000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;4&quot;,
+    &quot;rut&quot;: &quot;12000004-7&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente4@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;40000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;3&quot;,
+    &quot;rut&quot;: &quot;12000003-9&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente3@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;30000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;2&quot;,
+    &quot;rut&quot;: &quot;12000002-0&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente2@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;20000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  },
+  {
+    &quot;id_cliente&quot;: &quot;1&quot;,
+    &quot;rut&quot;: &quot;12000001-2&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente1@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;10000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  }
+]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>{
+  &quot;registros_origen&quot;: 18,
+  &quot;registros_destino&quot;: 18,
+  &quot;total_inconsistencias&quot;: 0,
+  &quot;inconsistencias&quot;: []
+}</pre></td></tr><tr data-status="passed"><td>23</td><td>Borde: Saldo cero</td><td class="passed">PASSED</td><td><pre>{
+  &quot;id_cliente&quot;: &quot;1&quot;,
+  &quot;rut&quot;: &quot;12000001-2&quot;,
+  &quot;nombre&quot;: &quot;Camila&quot;,
+  &quot;apellido&quot;: &quot;Prueba&quot;,
+  &quot;correo&quot;: &quot;cliente1@example.com&quot;,
+  &quot;telefono&quot;: &quot;+56900000000&quot;,
+  &quot;saldo&quot;: &quot;0&quot;,
+  &quot;estado&quot;: &quot;Activo&quot;,
+  &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+}</pre></td><td><pre>{
+  &quot;id_cliente&quot;: &quot;1&quot;,
+  &quot;rut&quot;: &quot;12000001-2&quot;,
+  &quot;nombre&quot;: &quot;Camila&quot;,
+  &quot;apellido&quot;: &quot;Prueba&quot;,
+  &quot;correo&quot;: &quot;cliente1@example.com&quot;,
+  &quot;telefono&quot;: &quot;+56900000000&quot;,
+  &quot;saldo&quot;: &quot;0.00&quot;,
+  &quot;estado&quot;: &quot;Activo&quot;,
+  &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+}</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>{
+  &quot;registros_origen&quot;: 1,
+  &quot;registros_destino&quot;: 1,
+  &quot;total_inconsistencias&quot;: 0,
+  &quot;inconsistencias&quot;: []
+}</pre></td></tr><tr data-status="failed"><td>24</td><td>Borde: Diferencia minima CLP</td><td class="failed">FAILED</td><td><pre>{
+  &quot;id_cliente&quot;: &quot;1&quot;,
+  &quot;rut&quot;: &quot;12000001-2&quot;,
+  &quot;nombre&quot;: &quot;Camila&quot;,
+  &quot;apellido&quot;: &quot;Prueba&quot;,
+  &quot;correo&quot;: &quot;cliente1@example.com&quot;,
+  &quot;telefono&quot;: &quot;+56900000000&quot;,
+  &quot;saldo&quot;: &quot;10000&quot;,
+  &quot;estado&quot;: &quot;Activo&quot;,
+  &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+}</pre></td><td><pre>{
+  &quot;id_cliente&quot;: &quot;1&quot;,
+  &quot;rut&quot;: &quot;12000001-2&quot;,
+  &quot;nombre&quot;: &quot;Camila&quot;,
+  &quot;apellido&quot;: &quot;Prueba&quot;,
+  &quot;correo&quot;: &quot;cliente1@example.com&quot;,
+  &quot;telefono&quot;: &quot;+56900000000&quot;,
+  &quot;saldo&quot;: &quot;10001&quot;,
+  &quot;estado&quot;: &quot;Activo&quot;,
+  &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+}</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>{
+  &quot;registros_origen&quot;: 1,
+  &quot;registros_destino&quot;: 1,
+  &quot;total_inconsistencias&quot;: 1,
+  &quot;inconsistencias&quot;: [
+    {
+      &quot;tipo&quot;: &quot;DIFERENCIA_SALDO&quot;,
+      &quot;id_cliente&quot;: &quot;1&quot;,
+      &quot;campo&quot;: &quot;saldo&quot;,
+      &quot;original&quot;: &quot;10000&quot;,
+      &quot;actual&quot;: &quot;10001&quot;
+    }
+  ]
+}</pre><details><summary>Error de Playwright</summary><pre>Error: Datos migrados inconsistentes
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoHaveLength[2m([22m[32mexpected[39m[2m)[22m
+
+Expected length: [32m0[39m
+Received length: [31m1[39m
+Received array:  [31m[{&quot;actual&quot;: &quot;10001&quot;, &quot;campo&quot;: &quot;saldo&quot;, &quot;id_cliente&quot;: &quot;1&quot;, &quot;original&quot;: &quot;10000&quot;, &quot;tipo&quot;: &quot;DIFERENCIA_SALDO&quot;}][39m</pre></details></td></tr><tr data-status="failed"><td>25</td><td>Borde: Saldo negativo equivalente</td><td class="failed">FAILED</td><td><pre>{
+  &quot;id_cliente&quot;: &quot;1&quot;,
+  &quot;rut&quot;: &quot;12000001-2&quot;,
+  &quot;nombre&quot;: &quot;Camila&quot;,
+  &quot;apellido&quot;: &quot;Prueba&quot;,
+  &quot;correo&quot;: &quot;cliente1@example.com&quot;,
+  &quot;telefono&quot;: &quot;+56900000000&quot;,
+  &quot;saldo&quot;: &quot;-1&quot;,
+  &quot;estado&quot;: &quot;Activo&quot;,
+  &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+}</pre></td><td><pre>{
+  &quot;id_cliente&quot;: &quot;1&quot;,
+  &quot;rut&quot;: &quot;12000001-2&quot;,
+  &quot;nombre&quot;: &quot;Camila&quot;,
+  &quot;apellido&quot;: &quot;Prueba&quot;,
+  &quot;correo&quot;: &quot;cliente1@example.com&quot;,
+  &quot;telefono&quot;: &quot;+56900000000&quot;,
+  &quot;saldo&quot;: &quot;-1.00&quot;,
+  &quot;estado&quot;: &quot;Activo&quot;,
+  &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+}</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>{
+  &quot;registros_origen&quot;: 1,
+  &quot;registros_destino&quot;: 1,
+  &quot;total_inconsistencias&quot;: 1,
+  &quot;inconsistencias&quot;: [
+    {
+      &quot;tipo&quot;: &quot;SALDO_INVALIDO&quot;,
+      &quot;id_cliente&quot;: &quot;1&quot;,
+      &quot;campo&quot;: &quot;saldo&quot;,
+      &quot;original&quot;: &quot;-1&quot;,
+      &quot;actual&quot;: &quot;-1.00&quot;
+    }
+  ]
+}</pre><details><summary>Error de Playwright</summary><pre>Error: Datos migrados inconsistentes
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoHaveLength[2m([22m[32mexpected[39m[2m)[22m
+
+Expected length: [32m0[39m
+Received length: [31m1[39m
+Received array:  [31m[{&quot;actual&quot;: &quot;-1.00&quot;, &quot;campo&quot;: &quot;saldo&quot;, &quot;id_cliente&quot;: &quot;1&quot;, &quot;original&quot;: &quot;-1&quot;, &quot;tipo&quot;: &quot;SALDO_INVALIDO&quot;}][39m</pre></details></td></tr><tr data-status="failed"><td>26</td><td>Borde: Saldo migrado negativo</td><td class="failed">FAILED</td><td><pre>{
+  &quot;id_cliente&quot;: &quot;1&quot;,
+  &quot;rut&quot;: &quot;12000001-2&quot;,
+  &quot;nombre&quot;: &quot;Camila&quot;,
+  &quot;apellido&quot;: &quot;Prueba&quot;,
+  &quot;correo&quot;: &quot;cliente1@example.com&quot;,
+  &quot;telefono&quot;: &quot;+56900000000&quot;,
+  &quot;saldo&quot;: &quot;1&quot;,
+  &quot;estado&quot;: &quot;Activo&quot;,
+  &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+}</pre></td><td><pre>{
+  &quot;id_cliente&quot;: &quot;1&quot;,
+  &quot;rut&quot;: &quot;12000001-2&quot;,
+  &quot;nombre&quot;: &quot;Camila&quot;,
+  &quot;apellido&quot;: &quot;Prueba&quot;,
+  &quot;correo&quot;: &quot;cliente1@example.com&quot;,
+  &quot;telefono&quot;: &quot;+56900000000&quot;,
+  &quot;saldo&quot;: &quot;-1&quot;,
+  &quot;estado&quot;: &quot;Activo&quot;,
+  &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+}</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>{
+  &quot;registros_origen&quot;: 1,
+  &quot;registros_destino&quot;: 1,
+  &quot;total_inconsistencias&quot;: 1,
+  &quot;inconsistencias&quot;: [
+    {
+      &quot;tipo&quot;: &quot;SALDO_INVALIDO&quot;,
+      &quot;id_cliente&quot;: &quot;1&quot;,
+      &quot;campo&quot;: &quot;saldo&quot;,
+      &quot;original&quot;: &quot;1&quot;,
+      &quot;actual&quot;: &quot;-1&quot;
+    }
+  ]
+}</pre><details><summary>Error de Playwright</summary><pre>Error: Datos migrados inconsistentes
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoHaveLength[2m([22m[32mexpected[39m[2m)[22m
+
+Expected length: [32m0[39m
+Received length: [31m1[39m
+Received array:  [31m[{&quot;actual&quot;: &quot;-1&quot;, &quot;campo&quot;: &quot;saldo&quot;, &quot;id_cliente&quot;: &quot;1&quot;, &quot;original&quot;: &quot;1&quot;, &quot;tipo&quot;: &quot;SALDO_INVALIDO&quot;}][39m</pre></details></td></tr><tr data-status="failed"><td>27</td><td>Borde: Saldo solo espacios</td><td class="failed">FAILED</td><td><pre>{
+  &quot;id_cliente&quot;: &quot;1&quot;,
+  &quot;rut&quot;: &quot;12000001-2&quot;,
+  &quot;nombre&quot;: &quot;Camila&quot;,
+  &quot;apellido&quot;: &quot;Prueba&quot;,
+  &quot;correo&quot;: &quot;cliente1@example.com&quot;,
+  &quot;telefono&quot;: &quot;+56900000000&quot;,
+  &quot;saldo&quot;: &quot;10000&quot;,
+  &quot;estado&quot;: &quot;Activo&quot;,
+  &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+}</pre></td><td><pre>{
+  &quot;id_cliente&quot;: &quot;1&quot;,
+  &quot;rut&quot;: &quot;12000001-2&quot;,
+  &quot;nombre&quot;: &quot;Camila&quot;,
+  &quot;apellido&quot;: &quot;Prueba&quot;,
+  &quot;correo&quot;: &quot;cliente1@example.com&quot;,
+  &quot;telefono&quot;: &quot;+56900000000&quot;,
+  &quot;saldo&quot;: &quot;   &quot;,
+  &quot;estado&quot;: &quot;Activo&quot;,
+  &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+}</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>{
+  &quot;registros_origen&quot;: 1,
+  &quot;registros_destino&quot;: 1,
+  &quot;total_inconsistencias&quot;: 1,
+  &quot;inconsistencias&quot;: [
+    {
+      &quot;tipo&quot;: &quot;SALDO_VACIO&quot;,
+      &quot;id_cliente&quot;: &quot;1&quot;,
+      &quot;campo&quot;: &quot;saldo&quot;,
+      &quot;original&quot;: &quot;10000&quot;,
+      &quot;actual&quot;: &quot;   &quot;
+    }
+  ]
+}</pre><details><summary>Error de Playwright</summary><pre>Error: Datos migrados inconsistentes
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoHaveLength[2m([22m[32mexpected[39m[2m)[22m
+
+Expected length: [32m0[39m
+Received length: [31m1[39m
+Received array:  [31m[{&quot;actual&quot;: &quot;   &quot;, &quot;campo&quot;: &quot;saldo&quot;, &quot;id_cliente&quot;: &quot;1&quot;, &quot;original&quot;: &quot;10000&quot;, &quot;tipo&quot;: &quot;SALDO_VACIO&quot;}][39m</pre></details></td></tr><tr data-status="failed"><td>28</td><td>Borde: Saldo infinito</td><td class="failed">FAILED</td><td><pre>{
+  &quot;id_cliente&quot;: &quot;1&quot;,
+  &quot;rut&quot;: &quot;12000001-2&quot;,
+  &quot;nombre&quot;: &quot;Camila&quot;,
+  &quot;apellido&quot;: &quot;Prueba&quot;,
+  &quot;correo&quot;: &quot;cliente1@example.com&quot;,
+  &quot;telefono&quot;: &quot;+56900000000&quot;,
+  &quot;saldo&quot;: &quot;10000&quot;,
+  &quot;estado&quot;: &quot;Activo&quot;,
+  &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+}</pre></td><td><pre>{
+  &quot;id_cliente&quot;: &quot;1&quot;,
+  &quot;rut&quot;: &quot;12000001-2&quot;,
+  &quot;nombre&quot;: &quot;Camila&quot;,
+  &quot;apellido&quot;: &quot;Prueba&quot;,
+  &quot;correo&quot;: &quot;cliente1@example.com&quot;,
+  &quot;telefono&quot;: &quot;+56900000000&quot;,
+  &quot;saldo&quot;: &quot;Infinity&quot;,
+  &quot;estado&quot;: &quot;Activo&quot;,
+  &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+}</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>{
+  &quot;registros_origen&quot;: 1,
+  &quot;registros_destino&quot;: 1,
+  &quot;total_inconsistencias&quot;: 1,
+  &quot;inconsistencias&quot;: [
+    {
+      &quot;tipo&quot;: &quot;SALDO_INVALIDO&quot;,
+      &quot;id_cliente&quot;: &quot;1&quot;,
+      &quot;campo&quot;: &quot;saldo&quot;,
+      &quot;original&quot;: &quot;10000&quot;,
+      &quot;actual&quot;: &quot;Infinity&quot;
+    }
+  ]
+}</pre><details><summary>Error de Playwright</summary><pre>Error: Datos migrados inconsistentes
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoHaveLength[2m([22m[32mexpected[39m[2m)[22m
+
+Expected length: [32m0[39m
+Received length: [31m1[39m
+Received array:  [31m[{&quot;actual&quot;: &quot;Infinity&quot;, &quot;campo&quot;: &quot;saldo&quot;, &quot;id_cliente&quot;: &quot;1&quot;, &quot;original&quot;: &quot;10000&quot;, &quot;tipo&quot;: &quot;SALDO_INVALIDO&quot;}][39m</pre></details></td></tr><tr data-status="failed"><td>29</td><td>Borde: Correo solo espacios</td><td class="failed">FAILED</td><td><pre>{
+  &quot;id_cliente&quot;: &quot;1&quot;,
+  &quot;rut&quot;: &quot;12000001-2&quot;,
+  &quot;nombre&quot;: &quot;Camila&quot;,
+  &quot;apellido&quot;: &quot;Prueba&quot;,
+  &quot;correo&quot;: &quot;a@example.com&quot;,
+  &quot;telefono&quot;: &quot;+56900000000&quot;,
+  &quot;saldo&quot;: &quot;10000&quot;,
+  &quot;estado&quot;: &quot;Activo&quot;,
+  &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+}</pre></td><td><pre>{
+  &quot;id_cliente&quot;: &quot;1&quot;,
+  &quot;rut&quot;: &quot;12000001-2&quot;,
+  &quot;nombre&quot;: &quot;Camila&quot;,
+  &quot;apellido&quot;: &quot;Prueba&quot;,
+  &quot;correo&quot;: &quot;   &quot;,
+  &quot;telefono&quot;: &quot;+56900000000&quot;,
+  &quot;saldo&quot;: &quot;10000&quot;,
+  &quot;estado&quot;: &quot;Activo&quot;,
+  &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+}</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>{
+  &quot;registros_origen&quot;: 1,
+  &quot;registros_destino&quot;: 1,
+  &quot;total_inconsistencias&quot;: 1,
+  &quot;inconsistencias&quot;: [
+    {
+      &quot;tipo&quot;: &quot;CORREO_VACIO&quot;,
+      &quot;id_cliente&quot;: &quot;1&quot;,
+      &quot;campo&quot;: &quot;correo&quot;,
+      &quot;original&quot;: &quot;a@example.com&quot;,
+      &quot;actual&quot;: &quot;   &quot;
+    }
+  ]
+}</pre><details><summary>Error de Playwright</summary><pre>Error: Datos migrados inconsistentes
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoHaveLength[2m([22m[32mexpected[39m[2m)[22m
+
+Expected length: [32m0[39m
+Received length: [31m1[39m
+Received array:  [31m[{&quot;actual&quot;: &quot;   &quot;, &quot;campo&quot;: &quot;correo&quot;, &quot;id_cliente&quot;: &quot;1&quot;, &quot;original&quot;: &quot;a@example.com&quot;, &quot;tipo&quot;: &quot;CORREO_VACIO&quot;}][39m</pre></details></td></tr><tr data-status="passed"><td>30</td><td>Borde: Correo con espacios externos</td><td class="passed">PASSED</td><td><pre>{
+  &quot;id_cliente&quot;: &quot;1&quot;,
+  &quot;rut&quot;: &quot;12000001-2&quot;,
+  &quot;nombre&quot;: &quot;Camila&quot;,
+  &quot;apellido&quot;: &quot;Prueba&quot;,
+  &quot;correo&quot;: &quot;a@example.com&quot;,
+  &quot;telefono&quot;: &quot;+56900000000&quot;,
+  &quot;saldo&quot;: &quot;10000&quot;,
+  &quot;estado&quot;: &quot;Activo&quot;,
+  &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+}</pre></td><td><pre>{
+  &quot;id_cliente&quot;: &quot;1&quot;,
+  &quot;rut&quot;: &quot;12000001-2&quot;,
+  &quot;nombre&quot;: &quot;Camila&quot;,
+  &quot;apellido&quot;: &quot;Prueba&quot;,
+  &quot;correo&quot;: &quot; a@example.com &quot;,
+  &quot;telefono&quot;: &quot;+56900000000&quot;,
+  &quot;saldo&quot;: &quot;10000&quot;,
+  &quot;estado&quot;: &quot;Activo&quot;,
+  &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+}</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>{
+  &quot;registros_origen&quot;: 1,
+  &quot;registros_destino&quot;: 1,
+  &quot;total_inconsistencias&quot;: 0,
+  &quot;inconsistencias&quot;: []
+}</pre></td></tr><tr data-status="failed"><td>31</td><td>Borde: Correo con doble arroba</td><td class="failed">FAILED</td><td><pre>{
+  &quot;id_cliente&quot;: &quot;1&quot;,
+  &quot;rut&quot;: &quot;12000001-2&quot;,
+  &quot;nombre&quot;: &quot;Camila&quot;,
+  &quot;apellido&quot;: &quot;Prueba&quot;,
+  &quot;correo&quot;: &quot;a@example.com&quot;,
+  &quot;telefono&quot;: &quot;+56900000000&quot;,
+  &quot;saldo&quot;: &quot;10000&quot;,
+  &quot;estado&quot;: &quot;Activo&quot;,
+  &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+}</pre></td><td><pre>{
+  &quot;id_cliente&quot;: &quot;1&quot;,
+  &quot;rut&quot;: &quot;12000001-2&quot;,
+  &quot;nombre&quot;: &quot;Camila&quot;,
+  &quot;apellido&quot;: &quot;Prueba&quot;,
+  &quot;correo&quot;: &quot;a@@example.com&quot;,
+  &quot;telefono&quot;: &quot;+56900000000&quot;,
+  &quot;saldo&quot;: &quot;10000&quot;,
+  &quot;estado&quot;: &quot;Activo&quot;,
+  &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+}</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>{
+  &quot;registros_origen&quot;: 1,
+  &quot;registros_destino&quot;: 1,
+  &quot;total_inconsistencias&quot;: 1,
+  &quot;inconsistencias&quot;: [
+    {
+      &quot;tipo&quot;: &quot;CORREO_INVALIDO&quot;,
+      &quot;id_cliente&quot;: &quot;1&quot;,
+      &quot;campo&quot;: &quot;correo&quot;,
+      &quot;original&quot;: &quot;a@example.com&quot;,
+      &quot;actual&quot;: &quot;a@@example.com&quot;
+    }
+  ]
+}</pre><details><summary>Error de Playwright</summary><pre>Error: Datos migrados inconsistentes
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoHaveLength[2m([22m[32mexpected[39m[2m)[22m
+
+Expected length: [32m0[39m
+Received length: [31m1[39m
+Received array:  [31m[{&quot;actual&quot;: &quot;a@@example.com&quot;, &quot;campo&quot;: &quot;correo&quot;, &quot;id_cliente&quot;: &quot;1&quot;, &quot;original&quot;: &quot;a@example.com&quot;, &quot;tipo&quot;: &quot;CORREO_INVALIDO&quot;}][39m</pre></details></td></tr><tr data-status="failed"><td>32</td><td>Borde: Correo valido diferente</td><td class="failed">FAILED</td><td><pre>{
+  &quot;id_cliente&quot;: &quot;1&quot;,
+  &quot;rut&quot;: &quot;12000001-2&quot;,
+  &quot;nombre&quot;: &quot;Camila&quot;,
+  &quot;apellido&quot;: &quot;Prueba&quot;,
+  &quot;correo&quot;: &quot;a@example.com&quot;,
+  &quot;telefono&quot;: &quot;+56900000000&quot;,
+  &quot;saldo&quot;: &quot;10000&quot;,
+  &quot;estado&quot;: &quot;Activo&quot;,
+  &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+}</pre></td><td><pre>{
+  &quot;id_cliente&quot;: &quot;1&quot;,
+  &quot;rut&quot;: &quot;12000001-2&quot;,
+  &quot;nombre&quot;: &quot;Camila&quot;,
+  &quot;apellido&quot;: &quot;Prueba&quot;,
+  &quot;correo&quot;: &quot;b@example.com&quot;,
+  &quot;telefono&quot;: &quot;+56900000000&quot;,
+  &quot;saldo&quot;: &quot;10000&quot;,
+  &quot;estado&quot;: &quot;Activo&quot;,
+  &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+}</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>{
+  &quot;registros_origen&quot;: 1,
+  &quot;registros_destino&quot;: 1,
+  &quot;total_inconsistencias&quot;: 1,
+  &quot;inconsistencias&quot;: [
+    {
+      &quot;tipo&quot;: &quot;DATO_MODIFICADO&quot;,
+      &quot;id_cliente&quot;: &quot;1&quot;,
+      &quot;campo&quot;: &quot;correo&quot;,
+      &quot;original&quot;: &quot;a@example.com&quot;,
+      &quot;actual&quot;: &quot;b@example.com&quot;
+    }
+  ]
+}</pre><details><summary>Error de Playwright</summary><pre>Error: Datos migrados inconsistentes
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoHaveLength[2m([22m[32mexpected[39m[2m)[22m
+
+Expected length: [32m0[39m
+Received length: [31m1[39m
+Received array:  [31m[{&quot;actual&quot;: &quot;b@example.com&quot;, &quot;campo&quot;: &quot;correo&quot;, &quot;id_cliente&quot;: &quot;1&quot;, &quot;original&quot;: &quot;a@example.com&quot;, &quot;tipo&quot;: &quot;DATO_MODIFICADO&quot;}][39m</pre></details></td></tr><tr data-status="passed"><td>33</td><td>Borde: Ambos vacios</td><td class="passed">PASSED</td><td><pre>[]</pre></td><td><pre>[]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>{
+  &quot;registros_origen&quot;: 0,
+  &quot;registros_destino&quot;: 0,
+  &quot;total_inconsistencias&quot;: 0,
+  &quot;inconsistencias&quot;: []
+}</pre></td></tr><tr data-status="failed"><td>34</td><td>Borde: Destino vacio</td><td class="failed">FAILED</td><td><pre>[
+  {
+    &quot;id_cliente&quot;: &quot;1&quot;,
+    &quot;rut&quot;: &quot;12000001-2&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente1@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;10000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  }
+]</pre></td><td><pre>[]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>{
+  &quot;registros_origen&quot;: 1,
+  &quot;registros_destino&quot;: 0,
+  &quot;total_inconsistencias&quot;: 1,
+  &quot;inconsistencias&quot;: [
+    {
+      &quot;tipo&quot;: &quot;CLIENTE_FALTANTE&quot;,
+      &quot;id_cliente&quot;: &quot;1&quot;,
+      &quot;campo&quot;: &quot;id_cliente&quot;,
+      &quot;original&quot;: &quot;1&quot;,
+      &quot;actual&quot;: null
+    }
+  ]
+}</pre><details><summary>Error de Playwright</summary><pre>Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+[32m- Expected  - 1[39m
+[31m+ Received  + 3[39m
+
+[32m- Array [][39m
+[31m+ Array [[39m
+[31m+   &quot;CLIENTE_FALTANTE&quot;,[39m
+[31m+ ][39m</pre></details></td></tr><tr data-status="failed"><td>35</td><td>Borde: Origen vacio</td><td class="failed">FAILED</td><td><pre>[]</pre></td><td><pre>[
+  {
+    &quot;id_cliente&quot;: &quot;1&quot;,
+    &quot;rut&quot;: &quot;12000001-2&quot;,
+    &quot;nombre&quot;: &quot;Camila&quot;,
+    &quot;apellido&quot;: &quot;Prueba&quot;,
+    &quot;correo&quot;: &quot;cliente1@example.com&quot;,
+    &quot;telefono&quot;: &quot;+56900000000&quot;,
+    &quot;saldo&quot;: &quot;10000&quot;,
+    &quot;estado&quot;: &quot;Activo&quot;,
+    &quot;fecha_registro&quot;: &quot;2025-01-01&quot;
+  }
+]</pre></td><td>&quot;Sin inconsistencias&quot;</td><td><pre>{
+  &quot;registros_origen&quot;: 0,
+  &quot;registros_destino&quot;: 1,
+  &quot;total_inconsistencias&quot;: 1,
+  &quot;inconsistencias&quot;: [
+    {
+      &quot;tipo&quot;: &quot;CLIENTE_ADICIONAL&quot;,
+      &quot;id_cliente&quot;: &quot;1&quot;,
+      &quot;campo&quot;: &quot;id_cliente&quot;,
+      &quot;original&quot;: null,
+      &quot;actual&quot;: &quot;1&quot;
+    }
+  ]
+}</pre><details><summary>Error de Playwright</summary><pre>Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+[32m- Expected  - 1[39m
+[31m+ Received  + 3[39m
+
+[32m- Array [][39m
+[31m+ Array [[39m
+[31m+   &quot;CLIENTE_ADICIONAL&quot;,[39m
+[31m+ ][39m</pre></details></td></tr></tbody></table><script>function filtrar(s){document.querySelectorAll('tbody tr').forEach(r=>r.hidden=!!s&&r.dataset.status!==s)}</script></html>

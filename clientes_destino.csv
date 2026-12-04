@@ -1,0 +1,20 @@
+id_cliente,rut,nombre,apellido,correo,telefono,saldo,estado,fecha_registro
+1,12000001-2,Camila,Prueba,cliente1@example.com,+56900000000,10000,Activo,2025-01-01
+99,99999999-9,Camila,Prueba,extra@example.com,+56900000000,160000,Activo,2025-01-01
+18,12000018-7,Camila,Prueba,cliente18@example.com,+56900000000,180000,Activo,2025-01-01
+17,12000017-9,Camila,Prueba,cliente17@example.com,+56900000000,170000,Activo,2025-01-01
+16,12000016-0,Camila,Prueba,cliente16@example.com,+56900000000,160000,Activo,2025-01-01
+15,12000015-2,Camila,Prueba,cliente15@example.com,+56900000000,150000,Activo,2025-01-01
+14,12000014-4,Camila,Prueba,cliente14@example.com,+56900000000,140000.00,Activo,2025-01-01
+13,12.000.013-6,Camila,Prueba,cliente13@example.com,+56900000000,130000,Activo,2025-01-01
+12,12000012-8, Camila ,Prueba,cliente12@example.com,+56900000000,120000,Activo,2025-01-01
+11,12000011-K,Camila,Prueba,CLIENTE11@EXAMPLE.COM,+56900000000,110000,Activo,2025-01-01
+10,12000010-1,Camila,Prueba,cliente10@example.com,+56900000000,ABC,Activo,2025-01-01
+9,12000009-8,Camila,Prueba,cliente9@example.com,+56900000000,,Activo,2025-01-01
+8,12000008-K,Camila,Prueba,,+56900000000,80000,Activo,2025-01-01
+6,12000006-3,Camila,Prueba,cliente6@example.com,+56900000000,59000,Activo,2025-01-01
+5,12000005-5,Camila,Prueba,cliente5@example.com,+56900000000,51000,Activo,2025-01-01
+4,12000004-7,Camila,Prueba,cliente4@dominio,+56900000000,40000,Activo,2025-01-01
+3,12000003-9,Camila,Prueba,cliente3.example.com,+56900000000,30000,Activo,2025-01-01
+2,12000001-2,Camila,Prueba,cliente2@example.com,+56900000000,20000,Activo,2025-01-01
+1,12000001-2,Camila,Prueba,cliente1@example.com,+56900000000,10000,Activo,2025-01-01

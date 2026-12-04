@@ -1,0 +1,2461 @@
+{
+  "resumen": {
+    "total": 35,
+    "ejecutadas": 35,
+    "aprobadas": 13,
+    "fallidas": 22,
+    "otras": 0,
+    "no_ejecutadas": 0,
+    "estado_general": "failed"
+  },
+  "pruebas": [
+    {
+      "prueba": "Validar calidad: ID_DUPLICADO (ID 1)",
+      "estado": "failed",
+      "duracion_ms": 49,
+      "dato_original": [
+        {
+          "id": "1",
+          "valor": "1"
+        }
+      ],
+      "dato_migrado": [
+        {
+          "id": "1",
+          "valor": "1"
+        },
+        {
+          "id": "1",
+          "valor": "1"
+        }
+      ],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": [
+        {
+          "tipo": "ID_DUPLICADO",
+          "id_cliente": "1",
+          "campo": "id_cliente",
+          "original": 1,
+          "actual": 2
+        }
+      ],
+      "estado_calidad": "FAILED",
+      "error": "Error: Inconsistencia detectada: ID_DUPLICADO (ID 1)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"actual\": 2, \"campo\": \"id_cliente\", \"id_cliente\": \"1\", \"original\": 1, \"tipo\": \"ID_DUPLICADO\"}]\u001b[39m"
+    },
+    {
+      "prueba": "Validar calidad: RUT_DUPLICADO (ID 1,2)",
+      "estado": "failed",
+      "duracion_ms": 73,
+      "dato_original": [
+        {
+          "id": "1",
+          "valor": "12000001-2"
+        },
+        {
+          "id": "2",
+          "valor": "12000002-0"
+        }
+      ],
+      "dato_migrado": [
+        {
+          "id": "1",
+          "valor": "12000001-2"
+        },
+        {
+          "id": "2",
+          "valor": "12000001-2"
+        },
+        {
+          "id": "1",
+          "valor": "12000001-2"
+        }
+      ],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": [
+        {
+          "tipo": "RUT_DUPLICADO",
+          "id_cliente": "1,2",
+          "campo": "rut",
+          "original": null,
+          "actual": "12000001-2"
+        }
+      ],
+      "estado_calidad": "FAILED",
+      "error": "Error: Inconsistencia detectada: RUT_DUPLICADO (ID 1,2)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"actual\": \"12000001-2\", \"campo\": \"rut\", \"id_cliente\": \"1,2\", \"original\": null, \"tipo\": \"RUT_DUPLICADO\"}]\u001b[39m"
+    },
+    {
+      "prueba": "Validar calidad: CORREO_INVALIDO (ID 3)",
+      "estado": "failed",
+      "duracion_ms": 59,
+      "dato_original": [
+        {
+          "id": "3",
+          "valor": "cliente3@example.com"
+        }
+      ],
+      "dato_migrado": [
+        {
+          "id": "3",
+          "valor": "cliente3.example.com"
+        }
+      ],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": [
+        {
+          "tipo": "CORREO_INVALIDO",
+          "id_cliente": "3",
+          "campo": "correo",
+          "original": "cliente3@example.com",
+          "actual": "cliente3.example.com"
+        }
+      ],
+      "estado_calidad": "FAILED",
+      "error": "Error: Inconsistencia detectada: CORREO_INVALIDO (ID 3)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"actual\": \"cliente3.example.com\", \"campo\": \"correo\", \"id_cliente\": \"3\", \"original\": \"cliente3@example.com\", \"tipo\": \"CORREO_INVALIDO\"}]\u001b[39m"
+    },
+    {
+      "prueba": "Validar calidad: CORREO_INVALIDO (ID 4)",
+      "estado": "failed",
+      "duracion_ms": 55,
+      "dato_original": [
+        {
+          "id": "4",
+          "valor": "cliente4@example.com"
+        }
+      ],
+      "dato_migrado": [
+        {
+          "id": "4",
+          "valor": "cliente4@dominio"
+        }
+      ],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": [
+        {
+          "tipo": "CORREO_INVALIDO",
+          "id_cliente": "4",
+          "campo": "correo",
+          "original": "cliente4@example.com",
+          "actual": "cliente4@dominio"
+        }
+      ],
+      "estado_calidad": "FAILED",
+      "error": "Error: Inconsistencia detectada: CORREO_INVALIDO (ID 4)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"actual\": \"cliente4@dominio\", \"campo\": \"correo\", \"id_cliente\": \"4\", \"original\": \"cliente4@example.com\", \"tipo\": \"CORREO_INVALIDO\"}]\u001b[39m"
+    },
+    {
+      "prueba": "Validar calidad: DIFERENCIA_SALDO (ID 5)",
+      "estado": "failed",
+      "duracion_ms": 73,
+      "dato_original": [
+        {
+          "id": "5",
+          "valor": "50000"
+        }
+      ],
+      "dato_migrado": [
+        {
+          "id": "5",
+          "valor": "51000"
+        }
+      ],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": [
+        {
+          "tipo": "DIFERENCIA_SALDO",
+          "id_cliente": "5",
+          "campo": "saldo",
+          "original": "50000",
+          "actual": "51000"
+        }
+      ],
+      "estado_calidad": "FAILED",
+      "error": "Error: Inconsistencia detectada: DIFERENCIA_SALDO (ID 5)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"actual\": \"51000\", \"campo\": \"saldo\", \"id_cliente\": \"5\", \"original\": \"50000\", \"tipo\": \"DIFERENCIA_SALDO\"}]\u001b[39m"
+    },
+    {
+      "prueba": "Validar calidad: DIFERENCIA_SALDO (ID 6)",
+      "estado": "failed",
+      "duracion_ms": 51,
+      "dato_original": [
+        {
+          "id": "6",
+          "valor": "60000"
+        }
+      ],
+      "dato_migrado": [
+        {
+          "id": "6",
+          "valor": "59000"
+        }
+      ],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": [
+        {
+          "tipo": "DIFERENCIA_SALDO",
+          "id_cliente": "6",
+          "campo": "saldo",
+          "original": "60000",
+          "actual": "59000"
+        }
+      ],
+      "estado_calidad": "FAILED",
+      "error": "Error: Inconsistencia detectada: DIFERENCIA_SALDO (ID 6)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"actual\": \"59000\", \"campo\": \"saldo\", \"id_cliente\": \"6\", \"original\": \"60000\", \"tipo\": \"DIFERENCIA_SALDO\"}]\u001b[39m"
+    },
+    {
+      "prueba": "Validar calidad: CLIENTE_FALTANTE (ID 7)",
+      "estado": "failed",
+      "duracion_ms": 71,
+      "dato_original": [
+        {
+          "id": "7",
+          "valor": "7"
+        }
+      ],
+      "dato_migrado": [],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": [
+        {
+          "tipo": "CLIENTE_FALTANTE",
+          "id_cliente": "7",
+          "campo": "id_cliente",
+          "original": "7",
+          "actual": null
+        }
+      ],
+      "estado_calidad": "FAILED",
+      "error": "Error: Inconsistencia detectada: CLIENTE_FALTANTE (ID 7)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"actual\": null, \"campo\": \"id_cliente\", \"id_cliente\": \"7\", \"original\": \"7\", \"tipo\": \"CLIENTE_FALTANTE\"}]\u001b[39m"
+    },
+    {
+      "prueba": "Validar calidad: CORREO_VACIO (ID 8)",
+      "estado": "failed",
+      "duracion_ms": 68,
+      "dato_original": [
+        {
+          "id": "8",
+          "valor": "cliente8@example.com"
+        }
+      ],
+      "dato_migrado": [
+        {
+          "id": "8",
+          "valor": ""
+        }
+      ],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": [
+        {
+          "tipo": "CORREO_VACIO",
+          "id_cliente": "8",
+          "campo": "correo",
+          "original": "cliente8@example.com",
+          "actual": ""
+        }
+      ],
+      "estado_calidad": "FAILED",
+      "error": "Error: Inconsistencia detectada: CORREO_VACIO (ID 8)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"actual\": \"\", \"campo\": \"correo\", \"id_cliente\": \"8\", \"original\": \"cliente8@example.com\", \"tipo\": \"CORREO_VACIO\"}]\u001b[39m"
+    },
+    {
+      "prueba": "Validar calidad: SALDO_VACIO (ID 9)",
+      "estado": "failed",
+      "duracion_ms": 75,
+      "dato_original": [
+        {
+          "id": "9",
+          "valor": "90000"
+        }
+      ],
+      "dato_migrado": [
+        {
+          "id": "9",
+          "valor": ""
+        }
+      ],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": [
+        {
+          "tipo": "SALDO_VACIO",
+          "id_cliente": "9",
+          "campo": "saldo",
+          "original": "90000",
+          "actual": ""
+        }
+      ],
+      "estado_calidad": "FAILED",
+      "error": "Error: Inconsistencia detectada: SALDO_VACIO (ID 9)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"actual\": \"\", \"campo\": \"saldo\", \"id_cliente\": \"9\", \"original\": \"90000\", \"tipo\": \"SALDO_VACIO\"}]\u001b[39m"
+    },
+    {
+      "prueba": "Validar calidad: SALDO_INVALIDO (ID 10)",
+      "estado": "failed",
+      "duracion_ms": 67,
+      "dato_original": [
+        {
+          "id": "10",
+          "valor": "100000"
+        }
+      ],
+      "dato_migrado": [
+        {
+          "id": "10",
+          "valor": "ABC"
+        }
+      ],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": [
+        {
+          "tipo": "SALDO_INVALIDO",
+          "id_cliente": "10",
+          "campo": "saldo",
+          "original": "100000",
+          "actual": "ABC"
+        }
+      ],
+      "estado_calidad": "FAILED",
+      "error": "Error: Inconsistencia detectada: SALDO_INVALIDO (ID 10)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"actual\": \"ABC\", \"campo\": \"saldo\", \"id_cliente\": \"10\", \"original\": \"100000\", \"tipo\": \"SALDO_INVALIDO\"}]\u001b[39m"
+    },
+    {
+      "prueba": "Validar calidad: CLIENTE_ADICIONAL (ID 99)",
+      "estado": "failed",
+      "duracion_ms": 79,
+      "dato_original": [],
+      "dato_migrado": [
+        {
+          "id": "99",
+          "valor": "99"
+        }
+      ],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": [
+        {
+          "tipo": "CLIENTE_ADICIONAL",
+          "id_cliente": "99",
+          "campo": "id_cliente",
+          "original": null,
+          "actual": "99"
+        }
+      ],
+      "estado_calidad": "FAILED",
+      "error": "Error: Inconsistencia detectada: CLIENTE_ADICIONAL (ID 99)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"actual\": \"99\", \"campo\": \"id_cliente\", \"id_cliente\": \"99\", \"original\": null, \"tipo\": \"CLIENTE_ADICIONAL\"}]\u001b[39m"
+    },
+    {
+      "prueba": "Sin falso positivo: 11",
+      "estado": "passed",
+      "duracion_ms": 125,
+      "dato_original": [
+        {
+          "id_cliente": "11",
+          "rut": "12000011-K",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente11@example.com",
+          "telefono": "+56900000000",
+          "saldo": "110000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        }
+      ],
+      "dato_migrado": [
+        {
+          "id_cliente": "11",
+          "rut": "12000011-K",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "CLIENTE11@EXAMPLE.COM",
+          "telefono": "+56900000000",
+          "saldo": "110000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        }
+      ],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": [],
+      "estado_calidad": "PASSED",
+      "error": ""
+    },
+    {
+      "prueba": "Sin falso positivo: 12",
+      "estado": "passed",
+      "duracion_ms": 26,
+      "dato_original": [
+        {
+          "id_cliente": "12",
+          "rut": "12000012-8",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente12@example.com",
+          "telefono": "+56900000000",
+          "saldo": "120000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        }
+      ],
+      "dato_migrado": [
+        {
+          "id_cliente": "12",
+          "rut": "12000012-8",
+          "nombre": " Camila ",
+          "apellido": "Prueba",
+          "correo": "cliente12@example.com",
+          "telefono": "+56900000000",
+          "saldo": "120000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        }
+      ],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": [],
+      "estado_calidad": "PASSED",
+      "error": ""
+    },
+    {
+      "prueba": "Sin falso positivo: 13",
+      "estado": "passed",
+      "duracion_ms": 42,
+      "dato_original": [
+        {
+          "id_cliente": "13",
+          "rut": "12000013-6",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente13@example.com",
+          "telefono": "+56900000000",
+          "saldo": "130000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        }
+      ],
+      "dato_migrado": [
+        {
+          "id_cliente": "13",
+          "rut": "12.000.013-6",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente13@example.com",
+          "telefono": "+56900000000",
+          "saldo": "130000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        }
+      ],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": [],
+      "estado_calidad": "PASSED",
+      "error": ""
+    },
+    {
+      "prueba": "Sin falso positivo: 14",
+      "estado": "passed",
+      "duracion_ms": 30,
+      "dato_original": [
+        {
+          "id_cliente": "14",
+          "rut": "12000014-4",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente14@example.com",
+          "telefono": "+56900000000",
+          "saldo": "140000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        }
+      ],
+      "dato_migrado": [
+        {
+          "id_cliente": "14",
+          "rut": "12000014-4",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente14@example.com",
+          "telefono": "+56900000000",
+          "saldo": "140000.00",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        }
+      ],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": [],
+      "estado_calidad": "PASSED",
+      "error": ""
+    },
+    {
+      "prueba": "Sin falso positivo: 15",
+      "estado": "passed",
+      "duracion_ms": 19,
+      "dato_original": [
+        {
+          "id_cliente": "15",
+          "rut": "12000015-2",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente15@example.com",
+          "telefono": "+56900000000",
+          "saldo": "150000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        }
+      ],
+      "dato_migrado": [
+        {
+          "id_cliente": "15",
+          "rut": "12000015-2",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente15@example.com",
+          "telefono": "+56900000000",
+          "saldo": "150000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        }
+      ],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": [],
+      "estado_calidad": "PASSED",
+      "error": ""
+    },
+    {
+      "prueba": "Sin falso positivo: 16",
+      "estado": "passed",
+      "duracion_ms": 30,
+      "dato_original": [
+        {
+          "id_cliente": "16",
+          "rut": "12000016-0",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente16@example.com",
+          "telefono": "+56900000000",
+          "saldo": "160000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        }
+      ],
+      "dato_migrado": [
+        {
+          "id_cliente": "16",
+          "rut": "12000016-0",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente16@example.com",
+          "telefono": "+56900000000",
+          "saldo": "160000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        }
+      ],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": [],
+      "estado_calidad": "PASSED",
+      "error": ""
+    },
+    {
+      "prueba": "Sin falso positivo: 17",
+      "estado": "passed",
+      "duracion_ms": 24,
+      "dato_original": [
+        {
+          "id_cliente": "17",
+          "rut": "12000017-9",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente17@example.com",
+          "telefono": "+56900000000",
+          "saldo": "170000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        }
+      ],
+      "dato_migrado": [
+        {
+          "id_cliente": "17",
+          "rut": "12000017-9",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente17@example.com",
+          "telefono": "+56900000000",
+          "saldo": "170000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        }
+      ],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": [],
+      "estado_calidad": "PASSED",
+      "error": ""
+    },
+    {
+      "prueba": "Sin falso positivo: 18",
+      "estado": "passed",
+      "duracion_ms": 21,
+      "dato_original": [
+        {
+          "id_cliente": "18",
+          "rut": "12000018-7",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente18@example.com",
+          "telefono": "+56900000000",
+          "saldo": "180000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        }
+      ],
+      "dato_migrado": [
+        {
+          "id_cliente": "18",
+          "rut": "12000018-7",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente18@example.com",
+          "telefono": "+56900000000",
+          "saldo": "180000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        }
+      ],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": [],
+      "estado_calidad": "PASSED",
+      "error": ""
+    },
+    {
+      "prueba": "Informe completo",
+      "estado": "failed",
+      "duracion_ms": 54,
+      "dato_original": [
+        {
+          "id_cliente": "1",
+          "rut": "12000001-2",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente1@example.com",
+          "telefono": "+56900000000",
+          "saldo": "10000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "2",
+          "rut": "12000002-0",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente2@example.com",
+          "telefono": "+56900000000",
+          "saldo": "20000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "3",
+          "rut": "12000003-9",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente3@example.com",
+          "telefono": "+56900000000",
+          "saldo": "30000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "4",
+          "rut": "12000004-7",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente4@example.com",
+          "telefono": "+56900000000",
+          "saldo": "40000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "5",
+          "rut": "12000005-5",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente5@example.com",
+          "telefono": "+56900000000",
+          "saldo": "50000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "6",
+          "rut": "12000006-3",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente6@example.com",
+          "telefono": "+56900000000",
+          "saldo": "60000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "7",
+          "rut": "12000007-1",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente7@example.com",
+          "telefono": "+56900000000",
+          "saldo": "70000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "8",
+          "rut": "12000008-K",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente8@example.com",
+          "telefono": "+56900000000",
+          "saldo": "80000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "9",
+          "rut": "12000009-8",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente9@example.com",
+          "telefono": "+56900000000",
+          "saldo": "90000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "10",
+          "rut": "12000010-1",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente10@example.com",
+          "telefono": "+56900000000",
+          "saldo": "100000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "11",
+          "rut": "12000011-K",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente11@example.com",
+          "telefono": "+56900000000",
+          "saldo": "110000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "12",
+          "rut": "12000012-8",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente12@example.com",
+          "telefono": "+56900000000",
+          "saldo": "120000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "13",
+          "rut": "12000013-6",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente13@example.com",
+          "telefono": "+56900000000",
+          "saldo": "130000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "14",
+          "rut": "12000014-4",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente14@example.com",
+          "telefono": "+56900000000",
+          "saldo": "140000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "15",
+          "rut": "12000015-2",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente15@example.com",
+          "telefono": "+56900000000",
+          "saldo": "150000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "16",
+          "rut": "12000016-0",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente16@example.com",
+          "telefono": "+56900000000",
+          "saldo": "160000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "17",
+          "rut": "12000017-9",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente17@example.com",
+          "telefono": "+56900000000",
+          "saldo": "170000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "18",
+          "rut": "12000018-7",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente18@example.com",
+          "telefono": "+56900000000",
+          "saldo": "180000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        }
+      ],
+      "dato_migrado": [
+        {
+          "id_cliente": "1",
+          "rut": "12000001-2",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente1@example.com",
+          "telefono": "+56900000000",
+          "saldo": "10000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "99",
+          "rut": "99999999-9",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "extra@example.com",
+          "telefono": "+56900000000",
+          "saldo": "160000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "18",
+          "rut": "12000018-7",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente18@example.com",
+          "telefono": "+56900000000",
+          "saldo": "180000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "17",
+          "rut": "12000017-9",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente17@example.com",
+          "telefono": "+56900000000",
+          "saldo": "170000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "16",
+          "rut": "12000016-0",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente16@example.com",
+          "telefono": "+56900000000",
+          "saldo": "160000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "15",
+          "rut": "12000015-2",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente15@example.com",
+          "telefono": "+56900000000",
+          "saldo": "150000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "14",
+          "rut": "12000014-4",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente14@example.com",
+          "telefono": "+56900000000",
+          "saldo": "140000.00",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "13",
+          "rut": "12.000.013-6",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente13@example.com",
+          "telefono": "+56900000000",
+          "saldo": "130000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "12",
+          "rut": "12000012-8",
+          "nombre": " Camila ",
+          "apellido": "Prueba",
+          "correo": "cliente12@example.com",
+          "telefono": "+56900000000",
+          "saldo": "120000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "11",
+          "rut": "12000011-K",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "CLIENTE11@EXAMPLE.COM",
+          "telefono": "+56900000000",
+          "saldo": "110000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "10",
+          "rut": "12000010-1",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente10@example.com",
+          "telefono": "+56900000000",
+          "saldo": "ABC",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "9",
+          "rut": "12000009-8",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente9@example.com",
+          "telefono": "+56900000000",
+          "saldo": "",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "8",
+          "rut": "12000008-K",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "",
+          "telefono": "+56900000000",
+          "saldo": "80000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "6",
+          "rut": "12000006-3",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente6@example.com",
+          "telefono": "+56900000000",
+          "saldo": "59000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "5",
+          "rut": "12000005-5",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente5@example.com",
+          "telefono": "+56900000000",
+          "saldo": "51000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "4",
+          "rut": "12000004-7",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente4@dominio",
+          "telefono": "+56900000000",
+          "saldo": "40000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "3",
+          "rut": "12000003-9",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente3.example.com",
+          "telefono": "+56900000000",
+          "saldo": "30000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "2",
+          "rut": "12000001-2",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente2@example.com",
+          "telefono": "+56900000000",
+          "saldo": "20000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "1",
+          "rut": "12000001-2",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente1@example.com",
+          "telefono": "+56900000000",
+          "saldo": "10000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        }
+      ],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": {
+        "registros_origen": 18,
+        "registros_destino": 19,
+        "total_inconsistencias": 11,
+        "inconsistencias": [
+          {
+            "tipo": "ID_DUPLICADO",
+            "id_cliente": "1",
+            "campo": "id_cliente",
+            "original": 1,
+            "actual": 2
+          },
+          {
+            "tipo": "CLIENTE_ADICIONAL",
+            "id_cliente": "99",
+            "campo": "id_cliente",
+            "original": null,
+            "actual": "99"
+          },
+          {
+            "tipo": "RUT_DUPLICADO",
+            "id_cliente": "1,2",
+            "campo": "rut",
+            "original": null,
+            "actual": "12000001-2"
+          },
+          {
+            "tipo": "CORREO_INVALIDO",
+            "id_cliente": "3",
+            "campo": "correo",
+            "original": "cliente3@example.com",
+            "actual": "cliente3.example.com"
+          },
+          {
+            "tipo": "CORREO_INVALIDO",
+            "id_cliente": "4",
+            "campo": "correo",
+            "original": "cliente4@example.com",
+            "actual": "cliente4@dominio"
+          },
+          {
+            "tipo": "DIFERENCIA_SALDO",
+            "id_cliente": "5",
+            "campo": "saldo",
+            "original": "50000",
+            "actual": "51000"
+          },
+          {
+            "tipo": "DIFERENCIA_SALDO",
+            "id_cliente": "6",
+            "campo": "saldo",
+            "original": "60000",
+            "actual": "59000"
+          },
+          {
+            "tipo": "CLIENTE_FALTANTE",
+            "id_cliente": "7",
+            "campo": "id_cliente",
+            "original": "7",
+            "actual": null
+          },
+          {
+            "tipo": "CORREO_VACIO",
+            "id_cliente": "8",
+            "campo": "correo",
+            "original": "cliente8@example.com",
+            "actual": ""
+          },
+          {
+            "tipo": "SALDO_VACIO",
+            "id_cliente": "9",
+            "campo": "saldo",
+            "original": "90000",
+            "actual": ""
+          },
+          {
+            "tipo": "SALDO_INVALIDO",
+            "id_cliente": "10",
+            "campo": "saldo",
+            "original": "100000",
+            "actual": "ABC"
+          }
+        ]
+      },
+      "estado_calidad": "FAILED",
+      "error": "Error: La migracion contiene inconsistencias\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m11\u001b[39m\nReceived array:  \u001b[31m[{\"actual\": 2, \"campo\": \"id_cliente\", \"id_cliente\": \"1\", \"original\": 1, \"tipo\": \"ID_DUPLICADO\"}, {\"actual\": \"99\", \"campo\": \"id_cliente\", \"id_cliente\": \"99\", \"original\": null, \"tipo\": \"CLIENTE_ADICIONAL\"}, {\"actual\": \"12000001-2\", \"campo\": \"rut\", \"id_cliente\": \"1,2\", \"original\": null, \"tipo\": \"RUT_DUPLICADO\"}, {\"actual\": \"cliente3.example.com\", \"campo\": \"correo\", \"id_cliente\": \"3\", \"original\": \"cliente3@example.com\", \"tipo\": \"CORREO_INVALIDO\"}, {\"actual\": \"cliente4@dominio\", \"campo\": \"correo\", \"id_cliente\": \"4\", \"original\": \"cliente4@example.com\", \"tipo\": \"CORREO_INVALIDO\"}, {\"actual\": \"51000\", \"campo\": \"saldo\", \"id_cliente\": \"5\", \"original\": \"50000\", \"tipo\": \"DIFERENCIA_SALDO\"}, {\"actual\": \"59000\", \"campo\": \"saldo\", \"id_cliente\": \"6\", \"original\": \"60000\", \"tipo\": \"DIFERENCIA_SALDO\"}, {\"actual\": null, \"campo\": \"id_cliente\", \"id_cliente\": \"7\", \"original\": \"7\", \"tipo\": \"CLIENTE_FALTANTE\"}, {\"actual\": \"\", \"campo\": \"correo\", \"id_cliente\": \"8\", \"original\": \"cliente8@example.com\", \"tipo\": \"CORREO_VACIO\"}, {\"actual\": \"\", \"campo\": \"saldo\", \"id_cliente\": \"9\", \"original\": \"90000\", \"tipo\": \"SALDO_VACIO\"}, …]\u001b[39m"
+    },
+    {
+      "prueba": "Origen contra origen",
+      "estado": "passed",
+      "duracion_ms": 93,
+      "dato_original": [
+        {
+          "id_cliente": "1",
+          "rut": "12000001-2",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente1@example.com",
+          "telefono": "+56900000000",
+          "saldo": "10000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "2",
+          "rut": "12000002-0",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente2@example.com",
+          "telefono": "+56900000000",
+          "saldo": "20000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "3",
+          "rut": "12000003-9",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente3@example.com",
+          "telefono": "+56900000000",
+          "saldo": "30000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "4",
+          "rut": "12000004-7",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente4@example.com",
+          "telefono": "+56900000000",
+          "saldo": "40000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "5",
+          "rut": "12000005-5",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente5@example.com",
+          "telefono": "+56900000000",
+          "saldo": "50000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "6",
+          "rut": "12000006-3",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente6@example.com",
+          "telefono": "+56900000000",
+          "saldo": "60000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "7",
+          "rut": "12000007-1",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente7@example.com",
+          "telefono": "+56900000000",
+          "saldo": "70000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "8",
+          "rut": "12000008-K",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente8@example.com",
+          "telefono": "+56900000000",
+          "saldo": "80000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "9",
+          "rut": "12000009-8",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente9@example.com",
+          "telefono": "+56900000000",
+          "saldo": "90000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "10",
+          "rut": "12000010-1",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente10@example.com",
+          "telefono": "+56900000000",
+          "saldo": "100000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "11",
+          "rut": "12000011-K",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente11@example.com",
+          "telefono": "+56900000000",
+          "saldo": "110000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "12",
+          "rut": "12000012-8",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente12@example.com",
+          "telefono": "+56900000000",
+          "saldo": "120000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "13",
+          "rut": "12000013-6",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente13@example.com",
+          "telefono": "+56900000000",
+          "saldo": "130000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "14",
+          "rut": "12000014-4",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente14@example.com",
+          "telefono": "+56900000000",
+          "saldo": "140000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "15",
+          "rut": "12000015-2",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente15@example.com",
+          "telefono": "+56900000000",
+          "saldo": "150000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "16",
+          "rut": "12000016-0",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente16@example.com",
+          "telefono": "+56900000000",
+          "saldo": "160000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "17",
+          "rut": "12000017-9",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente17@example.com",
+          "telefono": "+56900000000",
+          "saldo": "170000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "18",
+          "rut": "12000018-7",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente18@example.com",
+          "telefono": "+56900000000",
+          "saldo": "180000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        }
+      ],
+      "dato_migrado": [
+        {
+          "id_cliente": "1",
+          "rut": "12000001-2",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente1@example.com",
+          "telefono": "+56900000000",
+          "saldo": "10000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "2",
+          "rut": "12000002-0",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente2@example.com",
+          "telefono": "+56900000000",
+          "saldo": "20000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "3",
+          "rut": "12000003-9",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente3@example.com",
+          "telefono": "+56900000000",
+          "saldo": "30000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "4",
+          "rut": "12000004-7",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente4@example.com",
+          "telefono": "+56900000000",
+          "saldo": "40000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "5",
+          "rut": "12000005-5",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente5@example.com",
+          "telefono": "+56900000000",
+          "saldo": "50000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "6",
+          "rut": "12000006-3",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente6@example.com",
+          "telefono": "+56900000000",
+          "saldo": "60000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "7",
+          "rut": "12000007-1",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente7@example.com",
+          "telefono": "+56900000000",
+          "saldo": "70000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "8",
+          "rut": "12000008-K",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente8@example.com",
+          "telefono": "+56900000000",
+          "saldo": "80000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "9",
+          "rut": "12000009-8",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente9@example.com",
+          "telefono": "+56900000000",
+          "saldo": "90000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "10",
+          "rut": "12000010-1",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente10@example.com",
+          "telefono": "+56900000000",
+          "saldo": "100000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "11",
+          "rut": "12000011-K",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente11@example.com",
+          "telefono": "+56900000000",
+          "saldo": "110000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "12",
+          "rut": "12000012-8",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente12@example.com",
+          "telefono": "+56900000000",
+          "saldo": "120000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "13",
+          "rut": "12000013-6",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente13@example.com",
+          "telefono": "+56900000000",
+          "saldo": "130000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "14",
+          "rut": "12000014-4",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente14@example.com",
+          "telefono": "+56900000000",
+          "saldo": "140000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "15",
+          "rut": "12000015-2",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente15@example.com",
+          "telefono": "+56900000000",
+          "saldo": "150000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "16",
+          "rut": "12000016-0",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente16@example.com",
+          "telefono": "+56900000000",
+          "saldo": "160000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "17",
+          "rut": "12000017-9",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente17@example.com",
+          "telefono": "+56900000000",
+          "saldo": "170000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "18",
+          "rut": "12000018-7",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente18@example.com",
+          "telefono": "+56900000000",
+          "saldo": "180000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        }
+      ],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": {
+        "registros_origen": 18,
+        "registros_destino": 18,
+        "total_inconsistencias": 0,
+        "inconsistencias": []
+      },
+      "estado_calidad": "PASSED",
+      "error": ""
+    },
+    {
+      "prueba": "Orden invertido",
+      "estado": "passed",
+      "duracion_ms": 40,
+      "dato_original": [
+        {
+          "id_cliente": "1",
+          "rut": "12000001-2",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente1@example.com",
+          "telefono": "+56900000000",
+          "saldo": "10000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "2",
+          "rut": "12000002-0",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente2@example.com",
+          "telefono": "+56900000000",
+          "saldo": "20000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "3",
+          "rut": "12000003-9",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente3@example.com",
+          "telefono": "+56900000000",
+          "saldo": "30000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "4",
+          "rut": "12000004-7",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente4@example.com",
+          "telefono": "+56900000000",
+          "saldo": "40000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "5",
+          "rut": "12000005-5",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente5@example.com",
+          "telefono": "+56900000000",
+          "saldo": "50000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "6",
+          "rut": "12000006-3",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente6@example.com",
+          "telefono": "+56900000000",
+          "saldo": "60000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "7",
+          "rut": "12000007-1",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente7@example.com",
+          "telefono": "+56900000000",
+          "saldo": "70000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "8",
+          "rut": "12000008-K",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente8@example.com",
+          "telefono": "+56900000000",
+          "saldo": "80000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "9",
+          "rut": "12000009-8",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente9@example.com",
+          "telefono": "+56900000000",
+          "saldo": "90000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "10",
+          "rut": "12000010-1",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente10@example.com",
+          "telefono": "+56900000000",
+          "saldo": "100000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "11",
+          "rut": "12000011-K",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente11@example.com",
+          "telefono": "+56900000000",
+          "saldo": "110000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "12",
+          "rut": "12000012-8",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente12@example.com",
+          "telefono": "+56900000000",
+          "saldo": "120000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "13",
+          "rut": "12000013-6",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente13@example.com",
+          "telefono": "+56900000000",
+          "saldo": "130000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "14",
+          "rut": "12000014-4",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente14@example.com",
+          "telefono": "+56900000000",
+          "saldo": "140000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "15",
+          "rut": "12000015-2",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente15@example.com",
+          "telefono": "+56900000000",
+          "saldo": "150000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "16",
+          "rut": "12000016-0",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente16@example.com",
+          "telefono": "+56900000000",
+          "saldo": "160000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "17",
+          "rut": "12000017-9",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente17@example.com",
+          "telefono": "+56900000000",
+          "saldo": "170000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "18",
+          "rut": "12000018-7",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente18@example.com",
+          "telefono": "+56900000000",
+          "saldo": "180000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        }
+      ],
+      "dato_migrado": [
+        {
+          "id_cliente": "18",
+          "rut": "12000018-7",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente18@example.com",
+          "telefono": "+56900000000",
+          "saldo": "180000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "17",
+          "rut": "12000017-9",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente17@example.com",
+          "telefono": "+56900000000",
+          "saldo": "170000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "16",
+          "rut": "12000016-0",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente16@example.com",
+          "telefono": "+56900000000",
+          "saldo": "160000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "15",
+          "rut": "12000015-2",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente15@example.com",
+          "telefono": "+56900000000",
+          "saldo": "150000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "14",
+          "rut": "12000014-4",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente14@example.com",
+          "telefono": "+56900000000",
+          "saldo": "140000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "13",
+          "rut": "12000013-6",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente13@example.com",
+          "telefono": "+56900000000",
+          "saldo": "130000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "12",
+          "rut": "12000012-8",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente12@example.com",
+          "telefono": "+56900000000",
+          "saldo": "120000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "11",
+          "rut": "12000011-K",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente11@example.com",
+          "telefono": "+56900000000",
+          "saldo": "110000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "10",
+          "rut": "12000010-1",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente10@example.com",
+          "telefono": "+56900000000",
+          "saldo": "100000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "9",
+          "rut": "12000009-8",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente9@example.com",
+          "telefono": "+56900000000",
+          "saldo": "90000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "8",
+          "rut": "12000008-K",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente8@example.com",
+          "telefono": "+56900000000",
+          "saldo": "80000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "7",
+          "rut": "12000007-1",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente7@example.com",
+          "telefono": "+56900000000",
+          "saldo": "70000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "6",
+          "rut": "12000006-3",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente6@example.com",
+          "telefono": "+56900000000",
+          "saldo": "60000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "5",
+          "rut": "12000005-5",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente5@example.com",
+          "telefono": "+56900000000",
+          "saldo": "50000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "4",
+          "rut": "12000004-7",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente4@example.com",
+          "telefono": "+56900000000",
+          "saldo": "40000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "3",
+          "rut": "12000003-9",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente3@example.com",
+          "telefono": "+56900000000",
+          "saldo": "30000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "2",
+          "rut": "12000002-0",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente2@example.com",
+          "telefono": "+56900000000",
+          "saldo": "20000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        },
+        {
+          "id_cliente": "1",
+          "rut": "12000001-2",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente1@example.com",
+          "telefono": "+56900000000",
+          "saldo": "10000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        }
+      ],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": {
+        "registros_origen": 18,
+        "registros_destino": 18,
+        "total_inconsistencias": 0,
+        "inconsistencias": []
+      },
+      "estado_calidad": "PASSED",
+      "error": ""
+    },
+    {
+      "prueba": "Borde: Saldo cero",
+      "estado": "passed",
+      "duracion_ms": 26,
+      "dato_original": {
+        "id_cliente": "1",
+        "rut": "12000001-2",
+        "nombre": "Camila",
+        "apellido": "Prueba",
+        "correo": "cliente1@example.com",
+        "telefono": "+56900000000",
+        "saldo": "0",
+        "estado": "Activo",
+        "fecha_registro": "2025-01-01"
+      },
+      "dato_migrado": {
+        "id_cliente": "1",
+        "rut": "12000001-2",
+        "nombre": "Camila",
+        "apellido": "Prueba",
+        "correo": "cliente1@example.com",
+        "telefono": "+56900000000",
+        "saldo": "0.00",
+        "estado": "Activo",
+        "fecha_registro": "2025-01-01"
+      },
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": {
+        "registros_origen": 1,
+        "registros_destino": 1,
+        "total_inconsistencias": 0,
+        "inconsistencias": []
+      },
+      "estado_calidad": "PASSED",
+      "error": ""
+    },
+    {
+      "prueba": "Borde: Diferencia minima CLP",
+      "estado": "failed",
+      "duracion_ms": 79,
+      "dato_original": {
+        "id_cliente": "1",
+        "rut": "12000001-2",
+        "nombre": "Camila",
+        "apellido": "Prueba",
+        "correo": "cliente1@example.com",
+        "telefono": "+56900000000",
+        "saldo": "10000",
+        "estado": "Activo",
+        "fecha_registro": "2025-01-01"
+      },
+      "dato_migrado": {
+        "id_cliente": "1",
+        "rut": "12000001-2",
+        "nombre": "Camila",
+        "apellido": "Prueba",
+        "correo": "cliente1@example.com",
+        "telefono": "+56900000000",
+        "saldo": "10001",
+        "estado": "Activo",
+        "fecha_registro": "2025-01-01"
+      },
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": {
+        "registros_origen": 1,
+        "registros_destino": 1,
+        "total_inconsistencias": 1,
+        "inconsistencias": [
+          {
+            "tipo": "DIFERENCIA_SALDO",
+            "id_cliente": "1",
+            "campo": "saldo",
+            "original": "10000",
+            "actual": "10001"
+          }
+        ]
+      },
+      "estado_calidad": "FAILED",
+      "error": "Error: Datos migrados inconsistentes\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"actual\": \"10001\", \"campo\": \"saldo\", \"id_cliente\": \"1\", \"original\": \"10000\", \"tipo\": \"DIFERENCIA_SALDO\"}]\u001b[39m"
+    },
+    {
+      "prueba": "Borde: Saldo negativo equivalente",
+      "estado": "failed",
+      "duracion_ms": 83,
+      "dato_original": {
+        "id_cliente": "1",
+        "rut": "12000001-2",
+        "nombre": "Camila",
+        "apellido": "Prueba",
+        "correo": "cliente1@example.com",
+        "telefono": "+56900000000",
+        "saldo": "-1",
+        "estado": "Activo",
+        "fecha_registro": "2025-01-01"
+      },
+      "dato_migrado": {
+        "id_cliente": "1",
+        "rut": "12000001-2",
+        "nombre": "Camila",
+        "apellido": "Prueba",
+        "correo": "cliente1@example.com",
+        "telefono": "+56900000000",
+        "saldo": "-1.00",
+        "estado": "Activo",
+        "fecha_registro": "2025-01-01"
+      },
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": {
+        "registros_origen": 1,
+        "registros_destino": 1,
+        "total_inconsistencias": 1,
+        "inconsistencias": [
+          {
+            "tipo": "SALDO_INVALIDO",
+            "id_cliente": "1",
+            "campo": "saldo",
+            "original": "-1",
+            "actual": "-1.00"
+          }
+        ]
+      },
+      "estado_calidad": "FAILED",
+      "error": "Error: Datos migrados inconsistentes\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"actual\": \"-1.00\", \"campo\": \"saldo\", \"id_cliente\": \"1\", \"original\": \"-1\", \"tipo\": \"SALDO_INVALIDO\"}]\u001b[39m"
+    },
+    {
+      "prueba": "Borde: Saldo migrado negativo",
+      "estado": "failed",
+      "duracion_ms": 95,
+      "dato_original": {
+        "id_cliente": "1",
+        "rut": "12000001-2",
+        "nombre": "Camila",
+        "apellido": "Prueba",
+        "correo": "cliente1@example.com",
+        "telefono": "+56900000000",
+        "saldo": "1",
+        "estado": "Activo",
+        "fecha_registro": "2025-01-01"
+      },
+      "dato_migrado": {
+        "id_cliente": "1",
+        "rut": "12000001-2",
+        "nombre": "Camila",
+        "apellido": "Prueba",
+        "correo": "cliente1@example.com",
+        "telefono": "+56900000000",
+        "saldo": "-1",
+        "estado": "Activo",
+        "fecha_registro": "2025-01-01"
+      },
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": {
+        "registros_origen": 1,
+        "registros_destino": 1,
+        "total_inconsistencias": 1,
+        "inconsistencias": [
+          {
+            "tipo": "SALDO_INVALIDO",
+            "id_cliente": "1",
+            "campo": "saldo",
+            "original": "1",
+            "actual": "-1"
+          }
+        ]
+      },
+      "estado_calidad": "FAILED",
+      "error": "Error: Datos migrados inconsistentes\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"actual\": \"-1\", \"campo\": \"saldo\", \"id_cliente\": \"1\", \"original\": \"1\", \"tipo\": \"SALDO_INVALIDO\"}]\u001b[39m"
+    },
+    {
+      "prueba": "Borde: Saldo solo espacios",
+      "estado": "failed",
+      "duracion_ms": 92,
+      "dato_original": {
+        "id_cliente": "1",
+        "rut": "12000001-2",
+        "nombre": "Camila",
+        "apellido": "Prueba",
+        "correo": "cliente1@example.com",
+        "telefono": "+56900000000",
+        "saldo": "10000",
+        "estado": "Activo",
+        "fecha_registro": "2025-01-01"
+      },
+      "dato_migrado": {
+        "id_cliente": "1",
+        "rut": "12000001-2",
+        "nombre": "Camila",
+        "apellido": "Prueba",
+        "correo": "cliente1@example.com",
+        "telefono": "+56900000000",
+        "saldo": "   ",
+        "estado": "Activo",
+        "fecha_registro": "2025-01-01"
+      },
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": {
+        "registros_origen": 1,
+        "registros_destino": 1,
+        "total_inconsistencias": 1,
+        "inconsistencias": [
+          {
+            "tipo": "SALDO_VACIO",
+            "id_cliente": "1",
+            "campo": "saldo",
+            "original": "10000",
+            "actual": "   "
+          }
+        ]
+      },
+      "estado_calidad": "FAILED",
+      "error": "Error: Datos migrados inconsistentes\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"actual\": \"   \", \"campo\": \"saldo\", \"id_cliente\": \"1\", \"original\": \"10000\", \"tipo\": \"SALDO_VACIO\"}]\u001b[39m"
+    },
+    {
+      "prueba": "Borde: Saldo infinito",
+      "estado": "failed",
+      "duracion_ms": 80,
+      "dato_original": {
+        "id_cliente": "1",
+        "rut": "12000001-2",
+        "nombre": "Camila",
+        "apellido": "Prueba",
+        "correo": "cliente1@example.com",
+        "telefono": "+56900000000",
+        "saldo": "10000",
+        "estado": "Activo",
+        "fecha_registro": "2025-01-01"
+      },
+      "dato_migrado": {
+        "id_cliente": "1",
+        "rut": "12000001-2",
+        "nombre": "Camila",
+        "apellido": "Prueba",
+        "correo": "cliente1@example.com",
+        "telefono": "+56900000000",
+        "saldo": "Infinity",
+        "estado": "Activo",
+        "fecha_registro": "2025-01-01"
+      },
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": {
+        "registros_origen": 1,
+        "registros_destino": 1,
+        "total_inconsistencias": 1,
+        "inconsistencias": [
+          {
+            "tipo": "SALDO_INVALIDO",
+            "id_cliente": "1",
+            "campo": "saldo",
+            "original": "10000",
+            "actual": "Infinity"
+          }
+        ]
+      },
+      "estado_calidad": "FAILED",
+      "error": "Error: Datos migrados inconsistentes\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"actual\": \"Infinity\", \"campo\": \"saldo\", \"id_cliente\": \"1\", \"original\": \"10000\", \"tipo\": \"SALDO_INVALIDO\"}]\u001b[39m"
+    },
+    {
+      "prueba": "Borde: Correo solo espacios",
+      "estado": "failed",
+      "duracion_ms": 82,
+      "dato_original": {
+        "id_cliente": "1",
+        "rut": "12000001-2",
+        "nombre": "Camila",
+        "apellido": "Prueba",
+        "correo": "a@example.com",
+        "telefono": "+56900000000",
+        "saldo": "10000",
+        "estado": "Activo",
+        "fecha_registro": "2025-01-01"
+      },
+      "dato_migrado": {
+        "id_cliente": "1",
+        "rut": "12000001-2",
+        "nombre": "Camila",
+        "apellido": "Prueba",
+        "correo": "   ",
+        "telefono": "+56900000000",
+        "saldo": "10000",
+        "estado": "Activo",
+        "fecha_registro": "2025-01-01"
+      },
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": {
+        "registros_origen": 1,
+        "registros_destino": 1,
+        "total_inconsistencias": 1,
+        "inconsistencias": [
+          {
+            "tipo": "CORREO_VACIO",
+            "id_cliente": "1",
+            "campo": "correo",
+            "original": "a@example.com",
+            "actual": "   "
+          }
+        ]
+      },
+      "estado_calidad": "FAILED",
+      "error": "Error: Datos migrados inconsistentes\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"actual\": \"   \", \"campo\": \"correo\", \"id_cliente\": \"1\", \"original\": \"a@example.com\", \"tipo\": \"CORREO_VACIO\"}]\u001b[39m"
+    },
+    {
+      "prueba": "Borde: Correo con espacios externos",
+      "estado": "passed",
+      "duracion_ms": 75,
+      "dato_original": {
+        "id_cliente": "1",
+        "rut": "12000001-2",
+        "nombre": "Camila",
+        "apellido": "Prueba",
+        "correo": "a@example.com",
+        "telefono": "+56900000000",
+        "saldo": "10000",
+        "estado": "Activo",
+        "fecha_registro": "2025-01-01"
+      },
+      "dato_migrado": {
+        "id_cliente": "1",
+        "rut": "12000001-2",
+        "nombre": "Camila",
+        "apellido": "Prueba",
+        "correo": " a@example.com ",
+        "telefono": "+56900000000",
+        "saldo": "10000",
+        "estado": "Activo",
+        "fecha_registro": "2025-01-01"
+      },
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": {
+        "registros_origen": 1,
+        "registros_destino": 1,
+        "total_inconsistencias": 0,
+        "inconsistencias": []
+      },
+      "estado_calidad": "PASSED",
+      "error": ""
+    },
+    {
+      "prueba": "Borde: Correo con doble arroba",
+      "estado": "failed",
+      "duracion_ms": 36,
+      "dato_original": {
+        "id_cliente": "1",
+        "rut": "12000001-2",
+        "nombre": "Camila",
+        "apellido": "Prueba",
+        "correo": "a@example.com",
+        "telefono": "+56900000000",
+        "saldo": "10000",
+        "estado": "Activo",
+        "fecha_registro": "2025-01-01"
+      },
+      "dato_migrado": {
+        "id_cliente": "1",
+        "rut": "12000001-2",
+        "nombre": "Camila",
+        "apellido": "Prueba",
+        "correo": "a@@example.com",
+        "telefono": "+56900000000",
+        "saldo": "10000",
+        "estado": "Activo",
+        "fecha_registro": "2025-01-01"
+      },
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": {
+        "registros_origen": 1,
+        "registros_destino": 1,
+        "total_inconsistencias": 1,
+        "inconsistencias": [
+          {
+            "tipo": "CORREO_INVALIDO",
+            "id_cliente": "1",
+            "campo": "correo",
+            "original": "a@example.com",
+            "actual": "a@@example.com"
+          }
+        ]
+      },
+      "estado_calidad": "FAILED",
+      "error": "Error: Datos migrados inconsistentes\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"actual\": \"a@@example.com\", \"campo\": \"correo\", \"id_cliente\": \"1\", \"original\": \"a@example.com\", \"tipo\": \"CORREO_INVALIDO\"}]\u001b[39m"
+    },
+    {
+      "prueba": "Borde: Correo valido diferente",
+      "estado": "failed",
+      "duracion_ms": 90,
+      "dato_original": {
+        "id_cliente": "1",
+        "rut": "12000001-2",
+        "nombre": "Camila",
+        "apellido": "Prueba",
+        "correo": "a@example.com",
+        "telefono": "+56900000000",
+        "saldo": "10000",
+        "estado": "Activo",
+        "fecha_registro": "2025-01-01"
+      },
+      "dato_migrado": {
+        "id_cliente": "1",
+        "rut": "12000001-2",
+        "nombre": "Camila",
+        "apellido": "Prueba",
+        "correo": "b@example.com",
+        "telefono": "+56900000000",
+        "saldo": "10000",
+        "estado": "Activo",
+        "fecha_registro": "2025-01-01"
+      },
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": {
+        "registros_origen": 1,
+        "registros_destino": 1,
+        "total_inconsistencias": 1,
+        "inconsistencias": [
+          {
+            "tipo": "DATO_MODIFICADO",
+            "id_cliente": "1",
+            "campo": "correo",
+            "original": "a@example.com",
+            "actual": "b@example.com"
+          }
+        ]
+      },
+      "estado_calidad": "FAILED",
+      "error": "Error: Datos migrados inconsistentes\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"actual\": \"b@example.com\", \"campo\": \"correo\", \"id_cliente\": \"1\", \"original\": \"a@example.com\", \"tipo\": \"DATO_MODIFICADO\"}]\u001b[39m"
+    },
+    {
+      "prueba": "Borde: Ambos vacios",
+      "estado": "passed",
+      "duracion_ms": 79,
+      "dato_original": [],
+      "dato_migrado": [],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": {
+        "registros_origen": 0,
+        "registros_destino": 0,
+        "total_inconsistencias": 0,
+        "inconsistencias": []
+      },
+      "estado_calidad": "PASSED",
+      "error": ""
+    },
+    {
+      "prueba": "Borde: Destino vacio",
+      "estado": "failed",
+      "duracion_ms": 49,
+      "dato_original": [
+        {
+          "id_cliente": "1",
+          "rut": "12000001-2",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente1@example.com",
+          "telefono": "+56900000000",
+          "saldo": "10000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        }
+      ],
+      "dato_migrado": [],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": {
+        "registros_origen": 1,
+        "registros_destino": 0,
+        "total_inconsistencias": 1,
+        "inconsistencias": [
+          {
+            "tipo": "CLIENTE_FALTANTE",
+            "id_cliente": "1",
+            "campo": "id_cliente",
+            "original": "1",
+            "actual": null
+          }
+        ]
+      },
+      "estado_calidad": "FAILED",
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"CLIENTE_FALTANTE\",\u001b[39m\n\u001b[31m+ ]\u001b[39m"
+    },
+    {
+      "prueba": "Borde: Origen vacio",
+      "estado": "failed",
+      "duracion_ms": 104,
+      "dato_original": [],
+      "dato_migrado": [
+        {
+          "id_cliente": "1",
+          "rut": "12000001-2",
+          "nombre": "Camila",
+          "apellido": "Prueba",
+          "correo": "cliente1@example.com",
+          "telefono": "+56900000000",
+          "saldo": "10000",
+          "estado": "Activo",
+          "fecha_registro": "2025-01-01"
+        }
+      ],
+      "resultado_esperado": "Sin inconsistencias",
+      "resultado_obtenido": {
+        "registros_origen": 0,
+        "registros_destino": 1,
+        "total_inconsistencias": 1,
+        "inconsistencias": [
+          {
+            "tipo": "CLIENTE_ADICIONAL",
+            "id_cliente": "1",
+            "campo": "id_cliente",
+            "original": null,
+            "actual": "1"
+          }
+        ]
+      },
+      "estado_calidad": "FAILED",
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"CLIENTE_ADICIONAL\",\u001b[39m\n\u001b[31m+ ]\u001b[39m"
+    }
+  ]
+}

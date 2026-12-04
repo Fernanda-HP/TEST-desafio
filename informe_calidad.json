@@ -1,0 +1,84 @@
+{
+  "registros_origen": 18,
+  "registros_destino": 19,
+  "total_inconsistencias": 11,
+  "inconsistencias": [
+    {
+      "tipo": "ID_DUPLICADO",
+      "id_cliente": "1",
+      "campo": "id_cliente",
+      "original": 1,
+      "actual": 2
+    },
+    {
+      "tipo": "CLIENTE_ADICIONAL",
+      "id_cliente": "99",
+      "campo": "id_cliente",
+      "original": null,
+      "actual": "99"
+    },
+    {
+      "tipo": "RUT_DUPLICADO",
+      "id_cliente": "1,2",
+      "campo": "rut",
+      "original": null,
+      "actual": "12000001-2"
+    },
+    {
+      "tipo": "CORREO_INVALIDO",
+      "id_cliente": "3",
+      "campo": "correo",
+      "original": "cliente3@example.com",
+      "actual": "cliente3.example.com"
+    },
+    {
+      "tipo": "CORREO_INVALIDO",
+      "id_cliente": "4",
+      "campo": "correo",
+      "original": "cliente4@example.com",
+      "actual": "cliente4@dominio"
+    },
+    {
+      "tipo": "DIFERENCIA_SALDO",
+      "id_cliente": "5",
+      "campo": "saldo",
+      "original": "50000",
+      "actual": "51000"
+    },
+    {
+      "tipo": "DIFERENCIA_SALDO",
+      "id_cliente": "6",
+      "campo": "saldo",
+      "original": "60000",
+      "actual": "59000"
+    },
+    {
+      "tipo": "CLIENTE_FALTANTE",
+      "id_cliente": "7",
+      "campo": "id_cliente",
+      "original": "7",
+      "actual": null
+    },
+    {
+      "tipo": "CORREO_VACIO",
+      "id_cliente": "8",
+      "campo": "correo",
+      "original": "cliente8@example.com",
+      "actual": ""
+    },
+    {
+      "tipo": "SALDO_VACIO",
+      "id_cliente": "9",
+      "campo": "saldo",
+      "original": "90000",
+      "actual": ""
+    },
+    {
+      "tipo": "SALDO_INVALIDO",
+      "id_cliente": "10",
+      "campo": "saldo",
+      "original": "100000",
+      "actual": "ABC"
+    }
+  ]
+}
